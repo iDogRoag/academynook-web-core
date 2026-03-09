@@ -12,6 +12,7 @@ import Signup from "./pages/Signup";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard";
+import Bookings from "./pages/Bookings";
 import EditProfile from "./pages/EditProfile";
 import TutorProfile from "./pages/TutorProfile";
 import Messages from "./pages/Messages";
