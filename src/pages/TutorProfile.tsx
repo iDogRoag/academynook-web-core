@@ -3,13 +3,14 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import BookingDialog from '@/components/BookingDialog';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Star, MapPin, BadgeCheck, Clock, GraduationCap, FileText,
-  ExternalLink, MessageCircle, ArrowLeft,
+  ExternalLink, MessageCircle, ArrowLeft, CalendarDays,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -230,7 +231,17 @@ export default function TutorProfilePage() {
                       £{tutor.hourly_rate}<span className="text-sm font-normal text-muted-foreground">/hr</span>
                     </p>
                   )}
-                  <Button className="gap-2" onClick={() => navigate(`/messages?with=${tutor.user_id}`)}>
+                  <BookingDialog
+                    tutorUserId={tutor.user_id}
+                    tutorName={tutor.full_name}
+                    subjects={tutor.subjects}
+                    hourlyRate={tutor.hourly_rate}
+                  >
+                    <Button className="gap-2">
+                      <CalendarDays className="h-4 w-4" /> Book Session
+                    </Button>
+                  </BookingDialog>
+                  <Button variant="outline" className="gap-2" onClick={() => navigate(`/messages?with=${tutor.user_id}`)}>
                     <MessageCircle className="h-4 w-4" /> Contact Tutor
                   </Button>
                 </div>
