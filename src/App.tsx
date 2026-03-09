@@ -15,6 +15,9 @@ import Dashboard from "./pages/Dashboard";
 import EditProfile from "./pages/EditProfile";
 import TutorProfile from "./pages/TutorProfile";
 import Messages from "./pages/Messages";
+import Groups from "./pages/Groups";
+import CreateGroup from "./pages/CreateGroup";
+import GroupDetail from "./pages/GroupDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +34,8 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/find-tutors" element={<FindTutors />} />
             <Route path="/tutors/:id" element={<TutorProfile />} />
+            <Route path="/groups" element={<Groups />} />
+            <Route path="/groups/:id" element={<GroupDetail />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -45,6 +50,9 @@ const App = () => (
             } />
             <Route path="/messages" element={
               <ProtectedRoute><Messages /></ProtectedRoute>
+            } />
+            <Route path="/groups/new" element={
+              <ProtectedRoute><CreateGroup /></ProtectedRoute>
             } />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
