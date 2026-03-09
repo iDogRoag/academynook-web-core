@@ -14,7 +14,7 @@ import { Label } from '@/components/ui/label';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
-import { Camera, Loader2, Plus, X, CheckCircle } from 'lucide-react';
+import { Camera, Loader2, Plus, X, CheckCircle, Upload, ExternalLink, Trash2 } from 'lucide-react';
 
 // ── Schemas ────────────────────────────────────────────────────────────────
 const baseSchema = z.object({
@@ -42,17 +42,28 @@ const COMMON_SUBJECTS = [
   'History', 'Geography', 'French', 'Spanish', 'Art', 'Music', 'Computer Science',
 ];
 
+const sanitizeFileName = (name: string) => name.replace(/[^a-zA-Z0-9._-]/g, '_');
+
+const toCertificationPreviewUrl = (pathOrUrl: string) => {
+  if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://')) return pathOrUrl;
+  const { data } = supabase.storage.from('certifications').getPublicUrl(pathOrUrl);
+  return data.publicUrl;
+};
+
 export default function EditProfile() {
   const { profile, user, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+  const certificationInputRef = useRef<HTMLInputElement>(null);
 
   const isParent = profile?.user_type === 'parent';
 
   const [avatarUrl, setAvatarUrl] = useState<string | null>(profile?.avatar_url ?? null);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [uploadingCertification, setUploadingCertification] = useState(false);
   const [subjects, setSubjects] = useState<string[]>(profile?.subjects ?? []);
+  const [certifications, setCertifications] = useState<string[]>(profile?.certifications ?? []);
   const [subjectInput, setSubjectInput] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -100,6 +111,7 @@ export default function EditProfile() {
     }
     setAvatarUrl(profile.avatar_url ?? null);
     setSubjects(profile.subjects ?? []);
+    setCertifications(profile.certifications ?? []);
   }, [profile]);
 
   // ── Avatar upload ──────────────────────────────────────────────────────
@@ -107,7 +119,7 @@ export default function EditProfile() {
     const file = e.target.files?.[0];
     if (!file || !user) return;
 
-    const maxSize = 5 * 1024 * 1024; // 5 MB
+    const maxSize = 5 * 1024 * 1024;
     if (file.size > maxSize) {
       toast({ title: 'File too large', description: 'Avatar must be under 5 MB.', variant: 'destructive' });
       return;
@@ -121,13 +133,61 @@ export default function EditProfile() {
       if (uploadError) throw uploadError;
 
       const { data } = supabase.storage.from('avatars').getPublicUrl(path);
-      // Bust cache
       setAvatarUrl(`${data.publicUrl}?t=${Date.now()}`);
     } catch (err: unknown) {
       toast({ title: 'Upload failed', description: (err as Error).message, variant: 'destructive' });
     } finally {
       setUploadingAvatar(false);
+      if (avatarInputRef.current) avatarInputRef.current.value = '';
     }
+  };
+
+  // ── Certifications upload ──────────────────────────────────────────────
+  const handleCertificationUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !user) return;
+
+    const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      toast({ title: 'Invalid file type', description: 'Use PDF, JPG, PNG, or WebP files.', variant: 'destructive' });
+      return;
+    }
+
+    const maxSize = 10 * 1024 * 1024;
+    if (file.size > maxSize) {
+      toast({ title: 'File too large', description: 'Certification files must be under 10 MB.', variant: 'destructive' });
+      return;
+    }
+
+    setUploadingCertification(true);
+    try {
+      const safeName = sanitizeFileName(file.name);
+      const path = `${user.id}/certifications/${Date.now()}-${safeName}`;
+      const { error } = await supabase.storage.from('certifications').upload(path, file, { upsert: false });
+      if (error) throw error;
+
+      setCertifications(prev => [path, ...prev]);
+      toast({ title: 'Certification uploaded', description: 'Save changes to keep it on your profile.' });
+    } catch (err: unknown) {
+      toast({ title: 'Upload failed', description: (err as Error).message, variant: 'destructive' });
+    } finally {
+      setUploadingCertification(false);
+      if (certificationInputRef.current) certificationInputRef.current.value = '';
+    }
+  };
+
+  const removeCertification = async (pathOrUrl: string) => {
+    const shouldDeleteFromBucket = !pathOrUrl.startsWith('http://') && !pathOrUrl.startsWith('https://');
+
+    if (shouldDeleteFromBucket) {
+      const { error } = await supabase.storage.from('certifications').remove([pathOrUrl]);
+      if (error) {
+        toast({ title: 'Could not remove file', description: error.message, variant: 'destructive' });
+        return;
+      }
+    }
+
+    setCertifications(prev => prev.filter(item => item !== pathOrUrl));
   };
 
   // ── Subject management ─────────────────────────────────────────────────
@@ -160,6 +220,7 @@ export default function EditProfile() {
         updates.hourly_rate = tutorData.hourly_rate ?? null;
         updates.experience_years = tutorData.experience_years ?? null;
         updates.subjects = subjects.length > 0 ? subjects : null;
+        updates.certifications = certifications.length > 0 ? certifications : null;
       }
 
       const { error } = await supabase
@@ -193,7 +254,6 @@ export default function EditProfile() {
       <Header />
       <main className="py-10">
         <div className="container max-w-2xl space-y-8">
-          {/* Page title */}
           <div>
             <h1 className="text-3xl font-serif font-bold">Edit Profile</h1>
             <p className="text-muted-foreground mt-1">
@@ -202,7 +262,6 @@ export default function EditProfile() {
           </div>
 
           <form onSubmit={handleSubmit(save as Parameters<typeof handleSubmit>[0])} className="space-y-8">
-            {/* ── Avatar ── */}
             <div className="bg-card border rounded-2xl p-6 space-y-4">
               <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">Photo</h2>
               <div className="flex items-center gap-5">
@@ -224,7 +283,7 @@ export default function EditProfile() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={() => avatarInputRef.current?.click()}
                     disabled={uploadingAvatar}
                     className="gap-2"
                   >
@@ -234,7 +293,7 @@ export default function EditProfile() {
                   <p className="text-xs text-muted-foreground">JPG, PNG or WebP · max 5 MB</p>
                 </div>
                 <input
-                  ref={fileInputRef}
+                  ref={avatarInputRef}
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   className="hidden"
@@ -243,7 +302,6 @@ export default function EditProfile() {
               </div>
             </div>
 
-            {/* ── Basic info ── */}
             <div className="bg-card border rounded-2xl p-6 space-y-5">
               <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">Basic Info</h2>
 
@@ -279,7 +337,6 @@ export default function EditProfile() {
               </div>
             </div>
 
-            {/* ── Role-specific fields ── */}
             {isParent ? (
               <div className="bg-card border rounded-2xl p-6 space-y-5">
                 <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">Family Details</h2>
@@ -333,7 +390,6 @@ export default function EditProfile() {
                   </div>
                 </div>
 
-                {/* Subjects */}
                 <div className="space-y-3">
                   <Label>Subjects you teach</Label>
                   <div className="flex flex-wrap gap-2 min-h-[2rem]">
@@ -346,7 +402,6 @@ export default function EditProfile() {
                       </Badge>
                     ))}
                   </div>
-                  {/* Quick picks */}
                   <div className="flex flex-wrap gap-1.5">
                     {COMMON_SUBJECTS.filter(s => !subjects.includes(s)).map(s => (
                       <button
@@ -359,7 +414,6 @@ export default function EditProfile() {
                       </button>
                     ))}
                   </div>
-                  {/* Custom subject */}
                   <div className="flex gap-2">
                     <Input
                       value={subjectInput}
@@ -373,10 +427,62 @@ export default function EditProfile() {
                     </Button>
                   </div>
                 </div>
+
+                <div className="space-y-3 border-t pt-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <Label>Certifications</Label>
+                      <p className="text-xs text-muted-foreground mt-1">Upload PDF or image certificates.</p>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="gap-2"
+                      onClick={() => certificationInputRef.current?.click()}
+                      disabled={uploadingCertification}
+                    >
+                      {uploadingCertification ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+                      Upload file
+                    </Button>
+                    <input
+                      ref={certificationInputRef}
+                      type="file"
+                      accept="application/pdf,image/jpeg,image/png,image/webp"
+                      className="hidden"
+                      onChange={handleCertificationUpload}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    {certifications.length === 0 ? (
+                      <p className="text-sm text-muted-foreground">No certifications uploaded yet.</p>
+                    ) : (
+                      certifications.map(item => {
+                        const fileName = item.split('/').pop() || item;
+                        const previewUrl = toCertificationPreviewUrl(item);
+                        return (
+                          <div key={item} className="flex items-center justify-between gap-3 rounded-lg border p-3">
+                            <p className="text-sm truncate">{fileName}</p>
+                            <div className="flex items-center gap-2">
+                              <Button type="button" variant="ghost" size="sm" asChild>
+                                <a href={previewUrl} target="_blank" rel="noreferrer" className="gap-1.5">
+                                  <ExternalLink className="h-3.5 w-3.5" /> Preview
+                                </a>
+                              </Button>
+                              <Button type="button" variant="ghost" size="sm" onClick={() => removeCertification(item)} className="gap-1.5 text-destructive hover:text-destructive">
+                                <Trash2 className="h-3.5 w-3.5" /> Remove
+                              </Button>
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
               </div>
             )}
 
-            {/* ── Actions ── */}
             <div className="flex items-center justify-between gap-3 pt-2">
               <Button type="button" variant="ghost" onClick={() => navigate('/dashboard')}>Cancel</Button>
               <Button type="submit" disabled={saving} className="min-w-[120px] gap-2">
