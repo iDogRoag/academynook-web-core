@@ -229,7 +229,7 @@ export default function TutorProfilePage() {
                       £{tutor.hourly_rate}<span className="text-sm font-normal text-muted-foreground">/hr</span>
                     </p>
                   )}
-                  <Button className="gap-2">
+                  <Button className="gap-2" onClick={() => navigate(`/messages?with=${tutor.user_id}`)}>
                     <MessageCircle className="h-4 w-4" /> Contact Tutor
                   </Button>
                 </div>
