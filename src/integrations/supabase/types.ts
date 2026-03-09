@@ -19,6 +19,7 @@ export type Database = {
           group_id: string
           id: string
           joined_at: string
+          last_read_at: string | null
           status: string
           user_id: string
         }
@@ -26,6 +27,7 @@ export type Database = {
           group_id: string
           id?: string
           joined_at?: string
+          last_read_at?: string | null
           status?: string
           user_id: string
         }
@@ -33,6 +35,7 @@ export type Database = {
           group_id?: string
           id?: string
           joined_at?: string
+          last_read_at?: string | null
           status?: string
           user_id?: string
         }
