@@ -43,6 +43,9 @@ const App = () => (
             <Route path="/profile" element={
               <ProtectedRoute><EditProfile /></ProtectedRoute>
             } />
+            <Route path="/messages" element={
+              <ProtectedRoute><Messages /></ProtectedRoute>
+            } />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
