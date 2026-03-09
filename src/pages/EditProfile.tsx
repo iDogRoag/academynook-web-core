@@ -14,7 +14,7 @@ import { Label } from '@/components/ui/label';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
-import { Camera, Loader2, Plus, X, CheckCircle } from 'lucide-react';
+import { Camera, Loader2, Plus, X, CheckCircle, Upload, ExternalLink, Trash2 } from 'lucide-react';
 
 // ── Schemas ────────────────────────────────────────────────────────────────
 const baseSchema = z.object({
