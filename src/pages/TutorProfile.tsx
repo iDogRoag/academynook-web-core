@@ -44,6 +44,7 @@ const toCertUrl = (path: string) => {
 
 export default function TutorProfilePage() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [tutor, setTutor] = useState<TutorProfile | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
