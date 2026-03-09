@@ -3,13 +3,14 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import BookingDialog from '@/components/BookingDialog';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Star, MapPin, BadgeCheck, Clock, GraduationCap, FileText,
-  ExternalLink, MessageCircle, ArrowLeft,
+  ExternalLink, MessageCircle, ArrowLeft, CalendarDays,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
