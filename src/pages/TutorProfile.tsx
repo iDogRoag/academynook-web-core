@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -44,6 +44,7 @@ const toCertUrl = (path: string) => {
 
 export default function TutorProfilePage() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [tutor, setTutor] = useState<TutorProfile | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
@@ -229,7 +230,7 @@ export default function TutorProfilePage() {
                       £{tutor.hourly_rate}<span className="text-sm font-normal text-muted-foreground">/hr</span>
                     </p>
                   )}
-                  <Button className="gap-2">
+                  <Button className="gap-2" onClick={() => navigate(`/messages?with=${tutor.user_id}`)}>
                     <MessageCircle className="h-4 w-4" /> Contact Tutor
                   </Button>
                 </div>
