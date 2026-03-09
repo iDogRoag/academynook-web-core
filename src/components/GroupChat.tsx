@@ -92,6 +92,26 @@ export default function GroupChat({ groupId, isMember }: GroupChatProps) {
     fetchMessages();
   }, [groupId]);
 
+  // ── Mark messages as read ──────────────────────────────────────────────
+  useEffect(() => {
+    if (!myId || !isMember) return;
+    
+    // Update last_read_at when viewing the chat
+    const updateLastRead = async () => {
+      await supabase
+        .from('group_members')
+        .update({ last_read_at: new Date().toISOString() })
+        .eq('group_id', groupId)
+        .eq('user_id', myId);
+    };
+    
+    updateLastRead();
+    
+    // Also update when new messages come in while viewing
+    const interval = setInterval(updateLastRead, 5000);
+    return () => clearInterval(interval);
+  }, [groupId, myId, isMember]);
+
   // ── Auto-scroll ────────────────────────────────────────────────────────
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });

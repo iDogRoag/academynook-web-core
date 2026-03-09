@@ -21,7 +21,7 @@ const Header = () => {
   const [unreadCount, setUnreadCount] = useState(0);
   const navigate = useNavigate();
 
-  // Fetch unread message count
+  // Fetch unread message count (DMs + group chats)
   useEffect(() => {
     if (!user) {
       setUnreadCount(0);
@@ -30,13 +30,34 @@ const Header = () => {
 
     const fetchUnread = async () => {
       // Count unread DMs (receiver_id = me, read_at is null)
-      const { count } = await supabase
+      const { count: dmCount } = await supabase
         .from('messages')
         .select('*', { count: 'exact', head: true })
         .eq('receiver_id', user.id)
         .is('read_at', null);
 
-      setUnreadCount(count ?? 0);
+      // Get groups I'm a member of with their last_read_at
+      const { data: memberships } = await supabase
+        .from('group_members')
+        .select('group_id, last_read_at')
+        .eq('user_id', user.id)
+        .eq('status', 'accepted');
+
+      let groupUnread = 0;
+      if (memberships && memberships.length > 0) {
+        // Count unread messages in each group
+        for (const m of memberships) {
+          const { count } = await supabase
+            .from('messages')
+            .select('*', { count: 'exact', head: true })
+            .eq('group_id', m.group_id)
+            .neq('sender_id', user.id)
+            .gt('created_at', m.last_read_at || '1970-01-01');
+          groupUnread += count ?? 0;
+        }
+      }
+
+      setUnreadCount((dmCount ?? 0) + groupUnread);
     };
 
     fetchUnread();
@@ -46,12 +67,17 @@ const Header = () => {
       .channel('header-unread')
       .on(
         'postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'messages', filter: `receiver_id=eq.${user.id}` },
+        { event: 'INSERT', schema: 'public', table: 'messages' },
         () => fetchUnread()
       )
       .on(
         'postgres_changes',
-        { event: 'UPDATE', schema: 'public', table: 'messages', filter: `receiver_id=eq.${user.id}` },
+        { event: 'UPDATE', schema: 'public', table: 'messages' },
+        () => fetchUnread()
+      )
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'group_members', filter: `user_id=eq.${user.id}` },
         () => fetchUnread()
       )
       .subscribe();
