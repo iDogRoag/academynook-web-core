@@ -230,7 +230,17 @@ export default function TutorProfilePage() {
                       £{tutor.hourly_rate}<span className="text-sm font-normal text-muted-foreground">/hr</span>
                     </p>
                   )}
-                  <Button className="gap-2" onClick={() => navigate(`/messages?with=${tutor.user_id}`)}>
+                  <BookingDialog
+                    tutorUserId={tutor.user_id}
+                    tutorName={tutor.full_name}
+                    subjects={tutor.subjects}
+                    hourlyRate={tutor.hourly_rate}
+                  >
+                    <Button className="gap-2">
+                      <CalendarDays className="h-4 w-4" /> Book Session
+                    </Button>
+                  </BookingDialog>
+                  <Button variant="outline" className="gap-2" onClick={() => navigate(`/messages?with=${tutor.user_id}`)}>
                     <MessageCircle className="h-4 w-4" /> Contact Tutor
                   </Button>
                 </div>
