@@ -13,14 +13,14 @@ const Dashboard = () => {
   const quickActions = isParent
     ? [
         { icon: BookOpen, label: 'Find a Tutor', desc: 'Browse verified tutors near you', action: () => navigate('/find-tutors') },
+        { icon: MessageCircle, label: 'Messages', desc: 'Chat with tutors', action: () => navigate('/messages') },
         { icon: Users, label: 'My Groups', desc: 'Manage your study groups', action: () => {} },
         { icon: CalendarDays, label: 'Sessions', desc: 'View upcoming sessions', action: () => {} },
-        { icon: CreditCard, label: 'Payments', desc: 'View payment history', action: () => {} },
       ]
     : [
+        { icon: MessageCircle, label: 'Messages', desc: 'Chat with parents', action: () => navigate('/messages') },
         { icon: BookOpen, label: 'Job Listings', desc: 'Browse open tutoring jobs', action: () => {} },
         { icon: CalendarDays, label: 'My Sessions', desc: 'Upcoming sessions', action: () => {} },
-        { icon: MessageCircle, label: 'Messages', desc: 'Chat with parents', action: () => {} },
         { icon: CreditCard, label: 'Earnings', desc: 'View your earnings', action: () => {} },
       ];
 
