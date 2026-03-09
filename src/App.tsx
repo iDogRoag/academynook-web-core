@@ -52,6 +52,9 @@ const App = () => (
             <Route path="/messages" element={
               <ProtectedRoute><Messages /></ProtectedRoute>
             } />
+            <Route path="/bookings" element={
+              <ProtectedRoute><Bookings /></ProtectedRoute>
+            } />
             <Route path="/groups/new" element={
               <ProtectedRoute><CreateGroup /></ProtectedRoute>
             } />
