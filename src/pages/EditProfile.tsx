@@ -480,7 +480,7 @@ export default function EditProfile() {
                                 </Badge>
                               )}
                               {u.status === 'done' && (
-                                <Badge className="shrink-0 text-xs gap-1 bg-green-100 text-green-700 border-green-200 hover:bg-green-100">
+                                <Badge className="shrink-0 text-xs gap-1 bg-success/10 text-success border-success/20 hover:bg-success/10">
                                   <CheckCircle className="h-3 w-3" /> Done
                                 </Badge>
                               )}
