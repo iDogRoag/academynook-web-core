@@ -113,6 +113,7 @@ const Header = () => {
         <div className="hidden md:flex items-center gap-3">
           {user ? (
             <>
+              <NotificationBell />
               <Button
                 variant="ghost"
                 size="icon"
