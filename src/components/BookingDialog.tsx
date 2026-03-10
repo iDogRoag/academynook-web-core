@@ -3,7 +3,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
-import { CalendarIcon, Clock } from 'lucide-react';
+import { CalendarIcon, Clock, CreditCard } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
@@ -51,28 +51,67 @@ export default function BookingDialog({ tutorUserId, tutorName, subjects, hourly
 
     setSubmitting(true);
 
-    const { error } = await supabase.from('bookings').insert({
+    const bookingDate = format(date, 'yyyy-MM-dd');
+
+    // 1. Create the booking in the database
+    const { data: booking, error } = await supabase.from('bookings').insert({
       parent_id: user.id,
       tutor_id: tutorUserId,
       subject,
-      booking_date: format(date, 'yyyy-MM-dd'),
+      booking_date: bookingDate,
       start_time: startTime,
       end_time: endTime,
       notes: notes.trim() || null,
-    });
+    }).select('id').single();
 
-    setSubmitting(false);
-
-    if (error) {
-      toast({ title: 'Booking failed', description: error.message, variant: 'destructive' });
-    } else {
-      toast({ title: 'Session requested!', description: `Your session with ${tutorName} is pending confirmation.` });
-      setOpen(false);
-      setDate(undefined);
-      setStartTime('');
-      setSubject('');
-      setNotes('');
+    if (error || !booking) {
+      setSubmitting(false);
+      toast({ title: 'Booking failed', description: error?.message ?? 'Unknown error', variant: 'destructive' });
+      return;
     }
+
+    // 2. If tutor has an hourly rate, redirect to Stripe Checkout
+    if (hourlyRate != null && hourlyRate > 0) {
+      const { data: checkoutData, error: checkoutError } = await supabase.functions.invoke(
+        'create-booking-checkout',
+        {
+          body: {
+            bookingId: booking.id,
+            tutorName,
+            subject,
+            bookingDate,
+            startTime,
+            endTime,
+            hourlyRate,
+          },
+        }
+      );
+
+      setSubmitting(false);
+
+      if (checkoutError || !checkoutData?.url) {
+        toast({
+          title: 'Payment setup failed',
+          description: 'Your session was booked but payment could not be processed. You can pay later.',
+          variant: 'destructive',
+        });
+        setOpen(false);
+        return;
+      }
+
+      // Redirect to Stripe Checkout
+      window.location.href = checkoutData.url;
+      return;
+    }
+
+    // 3. No payment needed (free / no rate set)
+    setSubmitting(false);
+    toast({ title: 'Session requested!', description: `Your session with ${tutorName} is pending confirmation.` });
+    setOpen(false);
+    setDate(undefined);
+    setStartTime('');
+    setSubject('');
+    setNotes('');
   };
 
   return (
@@ -158,9 +197,13 @@ export default function BookingDialog({ tutorUserId, tutorName, subjects, hourly
 
           {/* Rate info */}
           {hourlyRate != null && (
-            <p className="text-sm text-muted-foreground">
-              Session rate: <span className="font-semibold text-foreground">£{hourlyRate}/hr</span>
-            </p>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 rounded-lg p-3">
+              <CreditCard className="h-4 w-4 shrink-0" />
+              <span>
+                Session rate: <span className="font-semibold text-foreground">£{hourlyRate}/hr</span>
+                {' · '}You'll be redirected to secure checkout
+              </span>
+            </div>
           )}
 
           <Button
@@ -168,7 +211,7 @@ export default function BookingDialog({ tutorUserId, tutorName, subjects, hourly
             onClick={handleBook}
             disabled={!date || !startTime || !subject || submitting}
           >
-            {submitting ? 'Booking…' : 'Request Session'}
+            {submitting ? 'Processing…' : hourlyRate ? `Book & Pay £${hourlyRate}` : 'Request Session'}
           </Button>
         </div>
       </DialogContent>
