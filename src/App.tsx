@@ -19,6 +19,7 @@ import Messages from "./pages/Messages";
 import Groups from "./pages/Groups";
 import CreateGroup from "./pages/CreateGroup";
 import GroupDetail from "./pages/GroupDetail";
+import PaymentSuccess from "./pages/PaymentSuccess";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -57,6 +58,9 @@ const App = () => (
             } />
             <Route path="/groups/new" element={
               <ProtectedRoute><CreateGroup /></ProtectedRoute>
+            } />
+            <Route path="/payment-success" element={
+              <ProtectedRoute><PaymentSuccess /></ProtectedRoute>
             } />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
