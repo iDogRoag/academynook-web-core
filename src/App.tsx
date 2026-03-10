@@ -59,6 +59,9 @@ const App = () => (
             <Route path="/groups/new" element={
               <ProtectedRoute><CreateGroup /></ProtectedRoute>
             } />
+            <Route path="/payment-success" element={
+              <ProtectedRoute><PaymentSuccess /></ProtectedRoute>
+            } />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
