@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
-import { CalendarDays, Users, MessageCircle, CreditCard, BookOpen } from 'lucide-react';
+import { CalendarDays, Users, MessageCircle, CreditCard, BookOpen, Bell } from 'lucide-react';
 
 const Dashboard = () => {
   const { profile } = useAuth();
