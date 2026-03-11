@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
-import { CalendarDays, Users, MessageCircle, CreditCard, BookOpen } from 'lucide-react';
+import { CalendarDays, Users, MessageCircle, CreditCard, BookOpen, Bell } from 'lucide-react';
 
 const Dashboard = () => {
   const { profile } = useAuth();
@@ -16,12 +16,14 @@ const Dashboard = () => {
         { icon: MessageCircle, label: 'Messages', desc: 'Chat with tutors', action: () => navigate('/messages') },
         { icon: Users, label: 'My Groups', desc: 'Manage your study groups', action: () => navigate('/groups') },
         { icon: CalendarDays, label: 'Sessions', desc: 'View upcoming sessions', action: () => navigate('/bookings') },
+        { icon: Bell, label: 'Notifications', desc: 'Manage alert preferences', action: () => navigate('/settings/notifications') },
       ]
     : [
         { icon: MessageCircle, label: 'Messages', desc: 'Chat with parents', action: () => navigate('/messages') },
         { icon: Users, label: 'Study Groups', desc: 'Manage your groups', action: () => navigate('/groups') },
         { icon: CalendarDays, label: 'My Sessions', desc: 'Upcoming sessions', action: () => navigate('/bookings') },
         { icon: CreditCard, label: 'Earnings', desc: 'View your earnings', action: () => {} },
+        { icon: Bell, label: 'Notifications', desc: 'Manage alert preferences', action: () => navigate('/settings/notifications') },
       ];
 
   return (
