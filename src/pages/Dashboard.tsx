@@ -23,6 +23,7 @@ const Dashboard = () => {
         { icon: Users, label: 'Study Groups', desc: 'Manage your groups', action: () => navigate('/groups') },
         { icon: CalendarDays, label: 'My Sessions', desc: 'Upcoming sessions', action: () => navigate('/bookings') },
         { icon: CreditCard, label: 'Earnings', desc: 'View your earnings', action: () => {} },
+        { icon: Bell, label: 'Notifications', desc: 'Manage alert preferences', action: () => navigate('/settings/notifications') },
       ];
 
   return (

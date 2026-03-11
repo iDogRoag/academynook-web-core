@@ -63,6 +63,9 @@ const App = () => (
             <Route path="/payment-success" element={
               <ProtectedRoute><PaymentSuccess /></ProtectedRoute>
             } />
+            <Route path="/settings/notifications" element={
+              <ProtectedRoute><NotificationSettings /></ProtectedRoute>
+            } />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
