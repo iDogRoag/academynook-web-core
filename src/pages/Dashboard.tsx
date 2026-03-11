@@ -16,6 +16,7 @@ const Dashboard = () => {
         { icon: MessageCircle, label: 'Messages', desc: 'Chat with tutors', action: () => navigate('/messages') },
         { icon: Users, label: 'My Groups', desc: 'Manage your study groups', action: () => navigate('/groups') },
         { icon: CalendarDays, label: 'Sessions', desc: 'View upcoming sessions', action: () => navigate('/bookings') },
+        { icon: Bell, label: 'Notifications', desc: 'Manage alert preferences', action: () => navigate('/settings/notifications') },
       ]
     : [
         { icon: MessageCircle, label: 'Messages', desc: 'Chat with parents', action: () => navigate('/messages') },
