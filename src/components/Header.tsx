@@ -177,6 +177,7 @@ const Header = () => {
           <Link to="/" className="block text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Home</Link>
           <Link to="/find-tutors" className="block text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Find Tutors</Link>
           <Link to="/groups" className="block text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Study Groups</Link>
+          <Link to="/jobs" className="block text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>Tutoring Jobs</Link>
           <a href="#how-it-works" className="block text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>How It Works</a>
           {user && (
             <Link to="/messages" className="flex items-center gap-2 text-sm font-medium py-2" onClick={() => setMobileOpen(false)}>
