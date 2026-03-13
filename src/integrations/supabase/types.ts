@@ -97,6 +97,7 @@ export type Database = {
           creator_id: string
           description: string | null
           id: string
+          leader_id: string
           max_members: number
           schedule: string | null
           subject: string
@@ -107,6 +108,7 @@ export type Database = {
           creator_id: string
           description?: string | null
           id?: string
+          leader_id: string
           max_members?: number
           schedule?: string | null
           subject: string
@@ -117,12 +119,110 @@ export type Database = {
           creator_id?: string
           description?: string | null
           id?: string
+          leader_id?: string
           max_members?: number
           schedule?: string | null
           subject?: string
           updated_at?: string
         }
         Relationships: []
+      }
+      job_applications: {
+        Row: {
+          availability: string | null
+          created_at: string
+          id: string
+          job_id: string
+          proposal: string
+          proposed_rate: number | null
+          status: string
+          tutor_id: string
+          updated_at: string
+        }
+        Insert: {
+          availability?: string | null
+          created_at?: string
+          id?: string
+          job_id: string
+          proposal: string
+          proposed_rate?: number | null
+          status?: string
+          tutor_id: string
+          updated_at?: string
+        }
+        Update: {
+          availability?: string | null
+          created_at?: string
+          id?: string
+          job_id?: string
+          proposal?: string
+          proposed_rate?: number | null
+          status?: string
+          tutor_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_applications_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "job_postings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_postings: {
+        Row: {
+          created_at: string
+          description: string | null
+          desired_rate: number | null
+          group_id: string
+          group_size: number
+          id: string
+          location: string | null
+          posted_by: string
+          status: string
+          subject: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          desired_rate?: number | null
+          group_id: string
+          group_size?: number
+          id?: string
+          location?: string | null
+          posted_by: string
+          status?: string
+          subject: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          desired_rate?: number | null
+          group_id?: string
+          group_size?: number
+          id?: string
+          location?: string | null
+          posted_by?: string
+          status?: string
+          subject?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_postings_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       messages: {
         Row: {

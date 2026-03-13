@@ -21,6 +21,9 @@ import CreateGroup from "./pages/CreateGroup";
 import GroupDetail from "./pages/GroupDetail";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import NotificationSettings from "./pages/NotificationSettings";
+import JobBoard from "./pages/JobBoard";
+import JobDetail from "./pages/JobDetail";
+import CreateJobPosting from "./pages/CreateJobPosting";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -39,6 +42,8 @@ const App = () => (
             <Route path="/tutors/:id" element={<TutorProfile />} />
             <Route path="/groups" element={<Groups />} />
             <Route path="/groups/:id" element={<GroupDetail />} />
+            <Route path="/jobs" element={<JobBoard />} />
+            <Route path="/jobs/:id" element={<JobDetail />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -62,6 +67,9 @@ const App = () => (
             } />
             <Route path="/payment-success" element={
               <ProtectedRoute><PaymentSuccess /></ProtectedRoute>
+            } />
+            <Route path="/jobs/new" element={
+              <ProtectedRoute><CreateJobPosting /></ProtectedRoute>
             } />
             <Route path="/settings/notifications" element={
               <ProtectedRoute><NotificationSettings /></ProtectedRoute>
