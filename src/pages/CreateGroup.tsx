@@ -44,6 +44,7 @@ export default function CreateGroup() {
         .from('groups')
         .insert({
           creator_id: user.id,
+          leader_id: user.id,
           subject: data.subject,
           description: data.description || null,
           schedule: data.schedule || null,
