@@ -13,12 +13,14 @@ import { useToast } from '@/hooks/use-toast';
 import GroupChat from '@/components/GroupChat';
 import {
   ArrowLeft, Users, Calendar, BookOpen, UserPlus, Check, X, Clock,
-  LogOut, Loader2, Shield, MessageCircle,
+  LogOut, Loader2, Shield, MessageCircle, Briefcase, Crown, Plus,
+  MapPin, DollarSign,
 } from 'lucide-react';
 
 interface GroupInfo {
   id: string;
   creator_id: string;
+  leader_id: string;
   subject: string;
   description: string | null;
   schedule: string | null;
@@ -36,6 +38,18 @@ interface MemberInfo {
   user_type: string;
 }
 
+interface JobInfo {
+  id: string;
+  title: string;
+  subject: string;
+  status: string;
+  location: string | null;
+  desired_rate: number | null;
+  group_size: number;
+  created_at: string;
+  app_count: number;
+}
+
 const initials = (name: string) =>
   name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
 
@@ -47,12 +61,14 @@ export default function GroupDetail() {
 
   const [group, setGroup] = useState<GroupInfo | null>(null);
   const [members, setMembers] = useState<MemberInfo[]>([]);
+  const [jobs, setJobs] = useState<JobInfo[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
 
   const myId = user?.id;
   const isCreator = group?.creator_id === myId;
+  const isLeader = group?.leader_id === myId;
   const myMembership = members.find(m => m.user_id === myId);
   const isAcceptedMember = myMembership?.status === 'accepted';
   const acceptedMembers = members.filter(m => m.status === 'accepted');
@@ -87,6 +103,31 @@ export default function GroupDetail() {
       })));
     } else { setMembers([]); }
 
+    // Fetch job postings for this group
+    const { data: jobRows } = await supabase
+      .from('job_postings').select('*').eq('group_id', id).order('created_at', { ascending: false });
+
+    if (jobRows && jobRows.length > 0) {
+      const jobIds = jobRows.map(j => j.id);
+      const { data: apps } = await supabase
+        .from('job_applications').select('job_id').in('job_id', jobIds);
+
+      const appCount = new Map<string, number>();
+      (apps ?? []).forEach(a => appCount.set(a.job_id, (appCount.get(a.job_id) ?? 0) + 1));
+
+      setJobs(jobRows.map(j => ({
+        id: j.id,
+        title: j.title,
+        subject: j.subject,
+        status: j.status,
+        location: j.location,
+        desired_rate: j.desired_rate,
+        group_size: j.group_size,
+        created_at: j.created_at,
+        app_count: appCount.get(j.id) ?? 0,
+      })));
+    } else { setJobs([]); }
+
     setLoading(false);
   }, [id]);
 
@@ -115,6 +156,18 @@ export default function GroupDetail() {
         if (error) throw error;
       }
       toast({ title: status === 'accepted' ? 'Member accepted!' : 'Request declined.' });
+      await fetchData();
+    } catch (err: unknown) { toast({ title: 'Error', description: (err as Error).message, variant: 'destructive' }); }
+    finally { setActionLoading(null); }
+  };
+
+  const assignLeader = async (userId: string) => {
+    if (!group) return;
+    setActionLoading('leader-' + userId);
+    try {
+      const { error } = await supabase.from('groups').update({ leader_id: userId }).eq('id', group.id);
+      if (error) throw error;
+      toast({ title: 'Group Leader updated!' });
       await fetchData();
     } catch (err: unknown) { toast({ title: 'Error', description: (err as Error).message, variant: 'destructive' }); }
     finally { setActionLoading(null); }
@@ -196,6 +249,10 @@ export default function GroupDetail() {
                 </Button>
               ) : myMembership.status === 'pending' ? (
                 <Badge variant="secondary" className="gap-1.5 px-4 py-2 text-sm"><Clock className="h-4 w-4" /> Join request pending</Badge>
+              ) : isLeader ? (
+                <Badge className="gap-1.5 px-4 py-2 text-sm bg-primary/10 text-primary border-primary/20 hover:bg-primary/10">
+                  <Crown className="h-4 w-4" /> You are the Group Leader
+                </Badge>
               ) : isCreator ? (
                 <Badge className="gap-1.5 px-4 py-2 text-sm bg-primary/10 text-primary border-primary/20 hover:bg-primary/10">
                   <Shield className="h-4 w-4" /> You created this group
@@ -204,6 +261,13 @@ export default function GroupDetail() {
                 <Button variant="outline" onClick={leaveGroup} disabled={actionLoading === 'leave'} className="gap-2 text-destructive hover:text-destructive">
                   {actionLoading === 'leave' ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogOut className="h-4 w-4" />}
                   Leave Group
+                </Button>
+              )}
+
+              {/* Leader: Post a Job button */}
+              {isLeader && (
+                <Button variant="outline" className="gap-2" onClick={() => navigate(`/jobs/new?groupId=${group.id}`)}>
+                  <Plus className="h-4 w-4" /> Post a Job
                 </Button>
               )}
             </div>
@@ -242,7 +306,7 @@ export default function GroupDetail() {
             </div>
           )}
 
-          {/* ── Tabs: Chat + Members ── */}
+          {/* ── Tabs: Chat + Members + Jobs ── */}
           <Tabs defaultValue={isAcceptedMember ? 'chat' : 'members'}>
             <TabsList className="w-full">
               <TabsTrigger value="chat" className="flex-1 gap-2">
@@ -250,6 +314,9 @@ export default function GroupDetail() {
               </TabsTrigger>
               <TabsTrigger value="members" className="flex-1 gap-2">
                 <Users className="h-4 w-4" /> Members ({acceptedMembers.length})
+              </TabsTrigger>
+              <TabsTrigger value="jobs" className="flex-1 gap-2">
+                <Briefcase className="h-4 w-4" /> Jobs ({jobs.length})
               </TabsTrigger>
             </TabsList>
 
@@ -272,18 +339,70 @@ export default function GroupDetail() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
                             <p className="text-sm font-medium truncate">{m.full_name}</p>
-                            {m.user_id === group.creator_id && (
+                            {m.user_id === group.leader_id && (
+                              <Badge variant="default" className="text-xs gap-1"><Crown className="h-3 w-3" /> Leader</Badge>
+                            )}
+                            {m.user_id === group.creator_id && m.user_id !== group.leader_id && (
                               <Badge variant="secondary" className="text-xs gap-1"><Shield className="h-3 w-3" /> Creator</Badge>
                             )}
                           </div>
                           <p className="text-xs text-muted-foreground capitalize">{m.user_type}</p>
                         </div>
-                        {myId && m.user_id !== myId && (
-                          <Button variant="ghost" size="sm" asChild className="shrink-0">
-                            <Link to={`/messages?with=${m.user_id}`}>Message</Link>
-                          </Button>
-                        )}
+                        <div className="flex items-center gap-2 shrink-0">
+                          {/* Creator can assign leader */}
+                          {isCreator && m.user_id !== group.leader_id && m.user_id !== myId && (
+                            <Button size="sm" variant="ghost" className="gap-1 text-xs"
+                              onClick={() => assignLeader(m.user_id)}
+                              disabled={actionLoading === 'leader-' + m.user_id}>
+                              {actionLoading === 'leader-' + m.user_id
+                                ? <Loader2 className="h-3 w-3 animate-spin" />
+                                : <Crown className="h-3 w-3" />}
+                              Make Leader
+                            </Button>
+                          )}
+                          {myId && m.user_id !== myId && (
+                            <Button variant="ghost" size="sm" asChild className="shrink-0">
+                              <Link to={`/messages?with=${m.user_id}`}>Message</Link>
+                            </Button>
+                          )}
+                        </div>
                       </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="jobs" className="mt-4">
+              <div className="bg-card border rounded-2xl p-6 space-y-4">
+                {jobs.length === 0 ? (
+                  <div className="text-center py-8 space-y-3">
+                    <Briefcase className="h-10 w-10 mx-auto text-muted-foreground/30" />
+                    <p className="text-sm text-muted-foreground">No jobs posted yet.</p>
+                    {isLeader && (
+                      <Button variant="outline" size="sm" onClick={() => navigate(`/jobs/new?groupId=${group.id}`)} className="gap-2">
+                        <Plus className="h-4 w-4" /> Post a Job
+                      </Button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {jobs.map(job => (
+                      <Link key={job.id} to={`/jobs/${job.id}`}
+                        className="flex items-center gap-4 rounded-lg border p-4 hover:bg-muted/50 transition-colors">
+                        <div className="flex-1 min-w-0 space-y-1">
+                          <div className="flex items-center gap-2">
+                            <p className="text-sm font-medium truncate">{job.title}</p>
+                            <Badge variant={job.status === 'open' ? 'default' : 'outline'} className="text-xs capitalize">{job.status}</Badge>
+                          </div>
+                          <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
+                            <span>{job.subject}</span>
+                            {job.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{job.location}</span>}
+                            {job.desired_rate && <span className="flex items-center gap-1"><DollarSign className="h-3 w-3" />R{job.desired_rate}/hr</span>}
+                            <span>{job.app_count} application{job.app_count !== 1 ? 's' : ''}</span>
+                          </div>
+                        </div>
+                      </Link>
                     ))}
                   </div>
                 )}
