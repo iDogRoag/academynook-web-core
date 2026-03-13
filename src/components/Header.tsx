@@ -107,6 +107,7 @@ const Header = () => {
           <Link to="/" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Home</Link>
           <Link to="/find-tutors" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Find Tutors</Link>
           <Link to="/groups" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Study Groups</Link>
+          <Link to="/jobs" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Tutoring Jobs</Link>
           <a href="#how-it-works" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">How It Works</a>
         </nav>
 
