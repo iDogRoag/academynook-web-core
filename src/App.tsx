@@ -21,6 +21,9 @@ import CreateGroup from "./pages/CreateGroup";
 import GroupDetail from "./pages/GroupDetail";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import NotificationSettings from "./pages/NotificationSettings";
+import JobBoard from "./pages/JobBoard";
+import JobDetail from "./pages/JobDetail";
+import CreateJobPosting from "./pages/CreateJobPosting";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
