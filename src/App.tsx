@@ -68,6 +68,9 @@ const App = () => (
             <Route path="/payment-success" element={
               <ProtectedRoute><PaymentSuccess /></ProtectedRoute>
             } />
+            <Route path="/jobs/new" element={
+              <ProtectedRoute><CreateJobPosting /></ProtectedRoute>
+            } />
             <Route path="/settings/notifications" element={
               <ProtectedRoute><NotificationSettings /></ProtectedRoute>
             } />
