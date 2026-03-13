@@ -42,6 +42,8 @@ const App = () => (
             <Route path="/tutors/:id" element={<TutorProfile />} />
             <Route path="/groups" element={<Groups />} />
             <Route path="/groups/:id" element={<GroupDetail />} />
+            <Route path="/jobs" element={<JobBoard />} />
+            <Route path="/jobs/:id" element={<JobDetail />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
