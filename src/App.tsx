@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import AdminRoute from "@/components/AdminRoute";
 import Index from "./pages/Index";
 import FindTutors from "./pages/FindTutors";
 import Login from "./pages/Login";
@@ -25,6 +26,10 @@ import JobBoard from "./pages/JobBoard";
 import JobDetail from "./pages/JobDetail";
 import CreateJobPosting from "./pages/CreateJobPosting";
 import NotFound from "./pages/NotFound";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminUsers from "./pages/admin/AdminUsers";
+import AdminDisputes from "./pages/admin/AdminDisputes";
+import AdminCompliance from "./pages/admin/AdminCompliance";
 
 const queryClient = new QueryClient();
 
@@ -73,6 +78,20 @@ const App = () => (
             } />
             <Route path="/settings/notifications" element={
               <ProtectedRoute><NotificationSettings /></ProtectedRoute>
+            } />
+
+            {/* Admin routes */}
+            <Route path="/admin" element={
+              <AdminRoute><AdminDashboard /></AdminRoute>
+            } />
+            <Route path="/admin/users" element={
+              <AdminRoute><AdminUsers /></AdminRoute>
+            } />
+            <Route path="/admin/disputes" element={
+              <AdminRoute><AdminDisputes /></AdminRoute>
+            } />
+            <Route path="/admin/compliance" element={
+              <AdminRoute><AdminCompliance /></AdminRoute>
             } />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

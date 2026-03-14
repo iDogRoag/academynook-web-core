@@ -1,7 +1,7 @@
 import { useAuth } from '@/contexts/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { BookOpen, LayoutDashboard, LogOut, User, MessageSquare, Users } from 'lucide-react';
+import { BookOpen, LayoutDashboard, LogOut, User, MessageSquare, Users, Shield } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
 import {
   DropdownMenu,
@@ -15,9 +15,11 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
+import { useAdmin } from '@/hooks/use-admin';
 
 const Header = () => {
   const { user, profile, signOut } = useAuth();
+  const { isAdmin } = useAdmin();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const navigate = useNavigate();
@@ -149,6 +151,11 @@ const Header = () => {
                   <DropdownMenuItem onClick={() => navigate('/groups')}>
                     <Users className="h-4 w-4 mr-2" /> Study Groups
                   </DropdownMenuItem>
+                  {isAdmin && (
+                    <DropdownMenuItem onClick={() => navigate('/admin')}>
+                      <Shield className="h-4 w-4 mr-2" /> Admin Panel
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleSignOut} className="text-destructive focus:text-destructive">
                     <LogOut className="h-4 w-4 mr-2" /> Sign Out
