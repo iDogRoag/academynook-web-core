@@ -26,6 +26,10 @@ import JobBoard from "./pages/JobBoard";
 import JobDetail from "./pages/JobDetail";
 import CreateJobPosting from "./pages/CreateJobPosting";
 import NotFound from "./pages/NotFound";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminUsers from "./pages/admin/AdminUsers";
+import AdminDisputes from "./pages/admin/AdminDisputes";
+import AdminCompliance from "./pages/admin/AdminCompliance";
 
 const queryClient = new QueryClient();
 
