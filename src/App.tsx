@@ -80,6 +80,20 @@ const App = () => (
               <ProtectedRoute><NotificationSettings /></ProtectedRoute>
             } />
 
+            {/* Admin routes */}
+            <Route path="/admin" element={
+              <AdminRoute><AdminDashboard /></AdminRoute>
+            } />
+            <Route path="/admin/users" element={
+              <AdminRoute><AdminUsers /></AdminRoute>
+            } />
+            <Route path="/admin/disputes" element={
+              <AdminRoute><AdminDisputes /></AdminRoute>
+            } />
+            <Route path="/admin/compliance" element={
+              <AdminRoute><AdminCompliance /></AdminRoute>
+            } />
+
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
