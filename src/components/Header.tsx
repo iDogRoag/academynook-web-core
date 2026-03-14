@@ -15,6 +15,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
+import { useAdmin } from '@/hooks/use-admin';
 
 const Header = () => {
   const { user, profile, signOut } = useAuth();
