@@ -151,6 +151,11 @@ const Header = () => {
                   <DropdownMenuItem onClick={() => navigate('/groups')}>
                     <Users className="h-4 w-4 mr-2" /> Study Groups
                   </DropdownMenuItem>
+                  {isAdmin && (
+                    <DropdownMenuItem onClick={() => navigate('/admin')}>
+                      <Shield className="h-4 w-4 mr-2" /> Admin Panel
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleSignOut} className="text-destructive focus:text-destructive">
                     <LogOut className="h-4 w-4 mr-2" /> Sign Out
