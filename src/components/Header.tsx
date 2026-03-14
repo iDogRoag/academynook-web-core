@@ -19,6 +19,7 @@ import { useAdmin } from '@/hooks/use-admin';
 
 const Header = () => {
   const { user, profile, signOut } = useAuth();
+  const { isAdmin } = useAdmin();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const navigate = useNavigate();
