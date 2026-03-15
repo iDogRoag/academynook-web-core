@@ -121,6 +121,11 @@ export default function Bookings() {
 
       {b.notes && <p className="text-sm text-muted-foreground italic">"{b.notes}"</p>}
 
+      {/* Session Notes */}
+      {(b.status === 'confirmed' || b.status === 'completed') && (
+        <SessionNotes bookingId={b.id} bookingStatus={b.status} />
+      )}
+
       {/* Actions */}
       {b.status === 'pending' && (
         <div className="flex gap-2 pt-1">

@@ -151,6 +151,9 @@ const Header = () => {
                   <DropdownMenuItem onClick={() => navigate('/groups')}>
                     <Users className="h-4 w-4 mr-2" /> Study Groups
                   </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate('/calendar')}>
+                    <CalendarDays className="h-4 w-4 mr-2" /> Calendar
+                  </DropdownMenuItem>
                   {isAdmin && (
                     <DropdownMenuItem onClick={() => navigate('/admin')}>
                       <Shield className="h-4 w-4 mr-2" /> Admin Panel

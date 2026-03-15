@@ -68,6 +68,9 @@ const App = () => (
             <Route path="/bookings" element={
               <ProtectedRoute><Bookings /></ProtectedRoute>
             } />
+            <Route path="/calendar" element={
+              <ProtectedRoute><SessionCalendar /></ProtectedRoute>
+            } />
             <Route path="/groups/new" element={
               <ProtectedRoute><CreateGroup /></ProtectedRoute>
             } />
