@@ -1,0 +1,339 @@
+import { useEffect, useState, useMemo } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import { Calendar } from '@/components/ui/calendar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
+import { format, parseISO, isSameDay } from 'date-fns';
+import { CalendarDays, Clock, Plus, Trash2, CheckCircle2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+
+interface BookingWithName {
+  id: string;
+  subject: string;
+  booking_date: string;
+  start_time: string;
+  end_time: string;
+  status: string;
+  notes: string | null;
+  other_name: string;
+  parent_id: string;
+  tutor_id: string;
+}
+
+interface AvailabilitySlot {
+  id: string;
+  day_of_week: number;
+  start_time: string;
+  end_time: string;
+  is_recurring: boolean;
+  specific_date: string | null;
+}
+
+const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+const statusColors: Record<string, string> = {
+  pending: 'bg-yellow-500',
+  confirmed: 'bg-primary',
+  completed: 'bg-muted-foreground',
+  cancelled: 'bg-destructive',
+};
+
+export default function SessionCalendar() {
+  const { user, profile } = useAuth();
+  const { toast } = useToast();
+  const isTutor = profile?.user_type === 'tutor';
+
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [bookings, setBookings] = useState<BookingWithName[]>([]);
+  const [availability, setAvailability] = useState<AvailabilitySlot[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Availability dialog
+  const [showAvailDialog, setShowAvailDialog] = useState(false);
+  const [newDayOfWeek, setNewDayOfWeek] = useState('1');
+  const [newStartTime, setNewStartTime] = useState('09:00');
+  const [newEndTime, setNewEndTime] = useState('17:00');
+
+  const fetchData = async () => {
+    if (!user) return;
+    setLoading(true);
+
+    const col = isTutor ? 'tutor_id' : 'parent_id';
+    const otherCol = isTutor ? 'parent_id' : 'tutor_id';
+
+    const { data: bookingData } = await supabase
+      .from('bookings')
+      .select('*')
+      .eq(col, user.id)
+      .order('booking_date', { ascending: true });
+
+    if (bookingData && bookingData.length > 0) {
+      const otherIds = [...new Set(bookingData.map(b => (b as any)[otherCol]))];
+      const { data: profiles } = await supabase
+        .from('profiles')
+        .select('user_id, full_name')
+        .in('user_id', otherIds);
+      const nameMap = new Map((profiles ?? []).map(p => [p.user_id, p.full_name]));
+      setBookings(bookingData.map(b => ({ ...b, other_name: nameMap.get((b as any)[otherCol]) ?? 'Unknown' })));
+    } else {
+      setBookings([]);
+    }
+
+    if (isTutor) {
+      const { data: avail } = await supabase
+        .from('tutor_availability')
+        .select('*')
+        .eq('tutor_id', user.id);
+      setAvailability((avail as any) ?? []);
+    }
+
+    setLoading(false);
+  };
+
+  useEffect(() => { fetchData(); }, [user, isTutor]);
+
+  // Dates that have bookings
+  const bookedDates = useMemo(() => {
+    const dates = new Map<string, string[]>();
+    bookings.forEach(b => {
+      const key = b.booking_date;
+      if (!dates.has(key)) dates.set(key, []);
+      dates.get(key)!.push(b.status);
+    });
+    return dates;
+  }, [bookings]);
+
+  // Bookings for selected date
+  const selectedBookings = useMemo(() => {
+    const dateStr = format(selectedDate, 'yyyy-MM-dd');
+    return bookings.filter(b => b.booking_date === dateStr);
+  }, [bookings, selectedDate]);
+
+  // Availability for selected date's day of week
+  const selectedAvailability = useMemo(() => {
+    const dow = selectedDate.getDay();
+    return availability.filter(a => a.day_of_week === dow);
+  }, [availability, selectedDate]);
+
+  const addAvailability = async () => {
+    if (!user) return;
+    const { error } = await supabase.from('tutor_availability').insert({
+      tutor_id: user.id,
+      day_of_week: parseInt(newDayOfWeek),
+      start_time: newStartTime,
+      end_time: newEndTime,
+    } as any);
+    if (error) {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    } else {
+      toast({ title: 'Availability added' });
+      setShowAvailDialog(false);
+      fetchData();
+    }
+  };
+
+  const removeAvailability = async (id: string) => {
+    await supabase.from('tutor_availability').delete().eq('id', id);
+    fetchData();
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main className="py-10">
+        <div className="container max-w-5xl space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-serif font-bold">Session Calendar</h1>
+              <p className="text-muted-foreground text-sm">
+                {isTutor ? 'Manage your availability and view booked sessions' : 'View your upcoming and past sessions'}
+              </p>
+            </div>
+            {isTutor && (
+              <Button onClick={() => setShowAvailDialog(true)} className="gap-2">
+                <Plus className="h-4 w-4" /> Set Availability
+              </Button>
+            )}
+          </div>
+
+          <div className="grid md:grid-cols-[auto_1fr] gap-6">
+            {/* Calendar */}
+            <Card>
+              <CardContent className="p-3">
+                <Calendar
+                  mode="single"
+                  selected={selectedDate}
+                  onSelect={(d) => d && setSelectedDate(d)}
+                  className="pointer-events-auto"
+                  modifiers={{
+                    booked: (date) => bookedDates.has(format(date, 'yyyy-MM-dd')),
+                  }}
+                  modifiersClassNames={{
+                    booked: 'font-bold',
+                  }}
+                  components={{
+                    DayContent: ({ date }) => {
+                      const dateStr = format(date, 'yyyy-MM-dd');
+                      const statuses = bookedDates.get(dateStr);
+                      return (
+                        <div className="relative flex items-center justify-center">
+                          {date.getDate()}
+                          {statuses && (
+                            <div className="absolute -bottom-1 flex gap-0.5">
+                              {[...new Set(statuses)].slice(0, 3).map((s, i) => (
+                                <div key={i} className={cn('h-1 w-1 rounded-full', statusColors[s] ?? 'bg-primary')} />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    },
+                  }}
+                />
+              </CardContent>
+            </Card>
+
+            {/* Day detail */}
+            <div className="space-y-4">
+              <h2 className="text-lg font-serif font-semibold">
+                {format(selectedDate, 'EEEE, MMMM d, yyyy')}
+              </h2>
+
+              {/* Availability for this day */}
+              {isTutor && selectedAvailability.length > 0 && (
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm font-medium text-muted-foreground">Your Availability</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    {selectedAvailability.map(a => (
+                      <div key={a.id} className="flex items-center justify-between bg-primary/10 rounded-lg px-3 py-2">
+                        <span className="text-sm flex items-center gap-2">
+                          <Clock className="h-3.5 w-3.5 text-primary" />
+                          {a.start_time.slice(0, 5)} – {a.end_time.slice(0, 5)}
+                        </span>
+                        <Button variant="ghost" size="sm" onClick={() => removeAvailability(a.id)}>
+                          <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                        </Button>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Sessions */}
+              {loading ? (
+                <p className="text-sm text-muted-foreground">Loading…</p>
+              ) : selectedBookings.length === 0 ? (
+                <p className="text-sm text-muted-foreground py-8 text-center">No sessions on this day.</p>
+              ) : (
+                selectedBookings.map(b => (
+                  <Card key={b.id}>
+                    <CardContent className="p-4 space-y-2">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <p className="font-semibold">{b.subject}</p>
+                          <p className="text-sm text-muted-foreground">with {b.other_name}</p>
+                        </div>
+                        <Badge variant="outline" className={cn(
+                          'capitalize',
+                          b.status === 'confirmed' && 'border-primary text-primary',
+                          b.status === 'pending' && 'border-yellow-500 text-yellow-700',
+                          b.status === 'completed' && 'border-muted-foreground text-muted-foreground',
+                          b.status === 'cancelled' && 'border-destructive text-destructive',
+                        )}>
+                          {b.status}
+                        </Badge>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Clock className="h-3.5 w-3.5" />
+                        {b.start_time.slice(0, 5)} – {b.end_time.slice(0, 5)}
+                      </div>
+                      {b.notes && <p className="text-sm italic text-muted-foreground">"{b.notes}"</p>}
+                      {b.status === 'completed' && (
+                        <div className="flex items-center gap-1.5 text-xs text-primary">
+                          <CheckCircle2 className="h-3.5 w-3.5" /> Attended
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))
+              )}
+            </div>
+          </div>
+
+          {/* Tutor: weekly availability overview */}
+          {isTutor && availability.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Weekly Availability</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {dayNames.map((name, i) => {
+                    const slots = availability.filter(a => a.day_of_week === i);
+                    return (
+                      <div key={i} className="space-y-1">
+                        <p className="text-sm font-medium">{name}</p>
+                        {slots.length === 0 ? (
+                          <p className="text-xs text-muted-foreground">Not available</p>
+                        ) : slots.map(s => (
+                          <p key={s.id} className="text-xs text-primary">
+                            {s.start_time.slice(0, 5)} – {s.end_time.slice(0, 5)}
+                          </p>
+                        ))}
+                      </div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      </main>
+      <Footer />
+
+      {/* Add Availability Dialog */}
+      <Dialog open={showAvailDialog} onOpenChange={setShowAvailDialog}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="font-serif">Set Availability</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label>Day of Week</Label>
+              <Select value={newDayOfWeek} onValueChange={setNewDayOfWeek}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {dayNames.map((name, i) => (
+                    <SelectItem key={i} value={String(i)}>{name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2">
+                <Label>Start Time</Label>
+                <Input type="time" value={newStartTime} onChange={e => setNewStartTime(e.target.value)} />
+              </div>
+              <div className="space-y-2">
+                <Label>End Time</Label>
+                <Input type="time" value={newEndTime} onChange={e => setNewEndTime(e.target.value)} />
+              </div>
+            </div>
+            <Button className="w-full" onClick={addAvailability}>Save Availability</Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
