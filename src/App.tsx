@@ -25,6 +25,7 @@ import NotificationSettings from "./pages/NotificationSettings";
 import JobBoard from "./pages/JobBoard";
 import JobDetail from "./pages/JobDetail";
 import CreateJobPosting from "./pages/CreateJobPosting";
+import SessionCalendar from "./pages/SessionCalendar";
 import NotFound from "./pages/NotFound";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
@@ -66,6 +67,9 @@ const App = () => (
             } />
             <Route path="/bookings" element={
               <ProtectedRoute><Bookings /></ProtectedRoute>
+            } />
+            <Route path="/calendar" element={
+              <ProtectedRoute><SessionCalendar /></ProtectedRoute>
             } />
             <Route path="/groups/new" element={
               <ProtectedRoute><CreateGroup /></ProtectedRoute>

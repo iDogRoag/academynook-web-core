@@ -1,7 +1,7 @@
 import { useAuth } from '@/contexts/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { BookOpen, LayoutDashboard, LogOut, User, MessageSquare, Users, Shield } from 'lucide-react';
+import { BookOpen, LayoutDashboard, LogOut, User, MessageSquare, Users, Shield, CalendarDays } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
 import {
   DropdownMenu,
@@ -150,6 +150,9 @@ const Header = () => {
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => navigate('/groups')}>
                     <Users className="h-4 w-4 mr-2" /> Study Groups
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate('/calendar')}>
+                    <CalendarDays className="h-4 w-4 mr-2" /> Calendar
                   </DropdownMenuItem>
                   {isAdmin && (
                     <DropdownMenuItem onClick={() => navigate('/admin')}>

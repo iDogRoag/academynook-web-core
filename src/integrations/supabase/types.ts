@@ -14,6 +14,38 @@ export type Database = {
   }
   public: {
     Tables: {
+      attendance: {
+        Row: {
+          booking_id: string
+          id: string
+          marked_at: string
+          marked_by: string
+          status: string
+        }
+        Insert: {
+          booking_id: string
+          id?: string
+          marked_at?: string
+          marked_by: string
+          status?: string
+        }
+        Update: {
+          booking_id?: string
+          id?: string
+          marked_at?: string
+          marked_by?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "attendance_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bookings: {
         Row: {
           booking_date: string
@@ -474,6 +506,80 @@ export type Database = {
           rating?: number
           reviewer_id?: string
           tutor_id?: string
+        }
+        Relationships: []
+      }
+      session_notes: {
+        Row: {
+          booking_id: string
+          content: string
+          created_at: string
+          id: string
+          is_private: boolean
+          tutor_id: string
+          updated_at: string
+        }
+        Insert: {
+          booking_id: string
+          content: string
+          created_at?: string
+          id?: string
+          is_private?: boolean
+          tutor_id: string
+          updated_at?: string
+        }
+        Update: {
+          booking_id?: string
+          content?: string
+          created_at?: string
+          id?: string
+          is_private?: boolean
+          tutor_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "session_notes_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tutor_availability: {
+        Row: {
+          created_at: string
+          day_of_week: number
+          end_time: string
+          id: string
+          is_recurring: boolean
+          specific_date: string | null
+          start_time: string
+          tutor_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          day_of_week: number
+          end_time: string
+          id?: string
+          is_recurring?: boolean
+          specific_date?: string | null
+          start_time: string
+          tutor_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          day_of_week?: number
+          end_time?: string
+          id?: string
+          is_recurring?: boolean
+          specific_date?: string | null
+          start_time?: string
+          tutor_id?: string
+          updated_at?: string
         }
         Relationships: []
       }

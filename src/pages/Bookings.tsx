@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CalendarDays, Clock, CheckCircle2, XCircle, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import SessionNotes from '@/components/SessionNotes';
 
 interface Booking {
   id: string;
@@ -119,6 +120,11 @@ export default function Bookings() {
       </div>
 
       {b.notes && <p className="text-sm text-muted-foreground italic">"{b.notes}"</p>}
+
+      {/* Session Notes */}
+      {(b.status === 'confirmed' || b.status === 'completed') && (
+        <SessionNotes bookingId={b.id} bookingStatus={b.status} />
+      )}
 
       {/* Actions */}
       {b.status === 'pending' && (
