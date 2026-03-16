@@ -103,6 +103,7 @@ function renderMarkdown(text: string) {
 }
 
 export default function AIChatbot() {
+  const location = useLocation();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
