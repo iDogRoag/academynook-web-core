@@ -348,6 +348,57 @@ export type Database = {
           },
         ]
       }
+      ledger_entries: {
+        Row: {
+          amount_due: number
+          created_at: string
+          group_id: string
+          id: string
+          paid_at: string | null
+          parent_id: string
+          payment_status: string
+          session_id: string
+          updated_at: string
+        }
+        Insert: {
+          amount_due?: number
+          created_at?: string
+          group_id: string
+          id?: string
+          paid_at?: string | null
+          parent_id: string
+          payment_status?: string
+          session_id: string
+          updated_at?: string
+        }
+        Update: {
+          amount_due?: number
+          created_at?: string
+          group_id?: string
+          id?: string
+          paid_at?: string | null
+          parent_id?: string
+          payment_status?: string
+          session_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ledger_entries_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledger_entries_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       messages: {
         Row: {
           content: string
