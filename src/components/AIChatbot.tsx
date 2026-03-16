@@ -10,11 +10,13 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-chat`;
 
 async function streamChat({
   messages,
+  currentPage,
   onDelta,
   onDone,
   signal,
 }: {
   messages: Msg[];
+  currentPage: string;
   onDelta: (text: string) => void;
   onDone: () => void;
   signal?: AbortSignal;
