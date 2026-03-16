@@ -26,6 +26,7 @@ import JobBoard from "./pages/JobBoard";
 import JobDetail from "./pages/JobDetail";
 import CreateJobPosting from "./pages/CreateJobPosting";
 import SessionCalendar from "./pages/SessionCalendar";
+import TutorEarnings from "./pages/TutorEarnings";
 import NotFound from "./pages/NotFound";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
@@ -83,6 +84,9 @@ const App = () => (
             } />
             <Route path="/settings/notifications" element={
               <ProtectedRoute><NotificationSettings /></ProtectedRoute>
+            } />
+            <Route path="/earnings" element={
+              <ProtectedRoute><TutorEarnings /></ProtectedRoute>
             } />
 
             {/* Admin routes */}

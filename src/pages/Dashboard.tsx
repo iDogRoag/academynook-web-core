@@ -275,7 +275,7 @@ const Dashboard = () => {
         { icon: MessageCircle, label: 'Messages', desc: 'Chat with parents', action: () => navigate('/messages') },
         { icon: Users, label: 'Study Groups', desc: 'Manage your groups', action: () => navigate('/groups') },
         { icon: CalendarDays, label: 'My Sessions', desc: 'Upcoming sessions', action: () => navigate('/bookings') },
-        { icon: CreditCard, label: 'Earnings', desc: 'View your earnings', action: () => {} },
+        { icon: CreditCard, label: 'Earnings', desc: 'View your earnings', action: () => navigate('/earnings') },
       ];
 
   return (
