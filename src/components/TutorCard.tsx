@@ -14,16 +14,19 @@ interface TutorCardProps {
   verified: boolean;
 }
 
-const TutorCard = ({ id, name, subject, location, rate, rating, reviews, image, verified }: TutorCardProps) => (
+const TutorCard = ({ id, name, subject, location, rate, rating, reviews, image, verified }: TutorCardProps) => {
+  const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+  const fallbackAvatar = `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(name)}&backgroundColor=6366f1,8b5cf6,a855f7,ec4899,f43f5e&backgroundType=gradientLinear&fontFamily=Arial&fontSize=40`;
+
+  return (
   <div className="bg-card border rounded-2xl overflow-hidden hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 hover:-translate-y-1">
     <div className="aspect-[4/3] overflow-hidden bg-muted">
-      {image ? (
-        <img src={image} alt={name} className="w-full h-full object-cover" loading="lazy" />
-      ) : (
-        <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-muted-foreground/30">
-          {name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
-        </div>
-      )}
+      <img
+        src={image || fallbackAvatar}
+        alt={name}
+        className="w-full h-full object-cover"
+        loading="lazy"
+      />
     </div>
     <div className="p-5 space-y-3">
       <div className="flex items-start justify-between">
@@ -34,7 +37,7 @@ const TutorCard = ({ id, name, subject, location, rate, rating, reviews, image, 
           </div>
           <p className="text-sm text-muted-foreground">{subject}</p>
         </div>
-        <span className="text-lg font-bold text-primary">£{rate}<span className="text-xs font-normal text-muted-foreground">/hr</span></span>
+        <span className="text-lg font-bold text-primary">${rate}<span className="text-xs font-normal text-muted-foreground">/hr</span></span>
       </div>
       <div className="flex items-center gap-4 text-sm text-muted-foreground">
         <span className="flex items-center gap-1">
@@ -51,6 +54,7 @@ const TutorCard = ({ id, name, subject, location, rate, rating, reviews, image, 
       </Button>
     </div>
   </div>
-);
+  );
+};
 
 export default TutorCard;
