@@ -118,6 +118,12 @@ export default function EditProfile() {
   const [subjectInput, setSubjectInput] = useState('');
   const [saving, setSaving] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
+  const [addressFields, setAddressFields] = useState({
+    street: profile?.street ?? '',
+    city: profile?.city ?? '',
+    state: profile?.state ?? '',
+    zipCode: profile?.zip_code ?? '',
+  });
 
   // Saved certifications (already persisted in profile)
   const [savedCerts, setSavedCerts] = useState<string[]>(profile?.certifications ?? []);
