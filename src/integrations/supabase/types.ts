@@ -363,34 +363,49 @@ export type Database = {
         Row: {
           amount_due: number
           created_at: string
+          escrow_status: string
           group_id: string
           id: string
           paid_at: string | null
+          parent_confirmed: boolean
+          parent_confirmed_at: string | null
           parent_id: string
           payment_status: string
           session_id: string
+          tutor_confirmed: boolean
+          tutor_confirmed_at: string | null
           updated_at: string
         }
         Insert: {
           amount_due?: number
           created_at?: string
+          escrow_status?: string
           group_id: string
           id?: string
           paid_at?: string | null
+          parent_confirmed?: boolean
+          parent_confirmed_at?: string | null
           parent_id: string
           payment_status?: string
           session_id: string
+          tutor_confirmed?: boolean
+          tutor_confirmed_at?: string | null
           updated_at?: string
         }
         Update: {
           amount_due?: number
           created_at?: string
+          escrow_status?: string
           group_id?: string
           id?: string
           paid_at?: string | null
+          parent_confirmed?: boolean
+          parent_confirmed_at?: string | null
           parent_id?: string
           payment_status?: string
           session_id?: string
+          tutor_confirmed?: boolean
+          tutor_confirmed_at?: string | null
           updated_at?: string
         }
         Relationships: [
