@@ -536,6 +536,19 @@ export default function EditProfile() {
               </div>
             )}
 
+            {/* ── Verification (Tutor only) ── */}
+            {!isParent && (
+              <div className="bg-card border rounded-2xl p-6 space-y-5">
+                <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4" /> Verification Documents
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                  Upload your qualifications and background check to get verified and apply to tutoring jobs.
+                </p>
+                <TutorVerification />
+              </div>
+            )}
+
             {/* ── Actions ── */}
             <div className="flex items-center justify-between gap-3 pt-2">
               <Button type="button" variant="ghost" onClick={() => navigate('/dashboard')}>Cancel</Button>
