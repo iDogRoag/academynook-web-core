@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
-import { Bell, Check, CheckCheck, CalendarDays, Trash2, Settings, Volume2, VolumeX, BellRing, BellOff, Users, MessageSquare, ArrowLeft } from 'lucide-react';
+import { Bell, Check, CheckCheck, CalendarDays, Trash2, Settings, Volume2, VolumeX, BellRing, BellOff, Users, MessageSquare, CreditCard, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
