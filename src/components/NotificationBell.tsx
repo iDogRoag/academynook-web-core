@@ -158,6 +158,7 @@ export default function NotificationBell() {
       case 'booking': return <CalendarDays className="h-4 w-4 text-primary shrink-0" />;
       case 'group': return <Users className="h-4 w-4 text-accent-foreground shrink-0" />;
       case 'message': return <MessageSquare className="h-4 w-4 text-secondary-foreground shrink-0" />;
+      case 'payment': return <CreditCard className="h-4 w-4 text-primary shrink-0" />;
       default: return <Bell className="h-4 w-4 text-muted-foreground shrink-0" />;
     }
   };
