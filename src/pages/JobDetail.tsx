@@ -12,9 +12,10 @@ import { Label } from '@/components/ui/label';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
+import { useVerificationStatus } from '@/components/TutorVerification';
 import {
   ArrowLeft, Briefcase, MapPin, Users, DollarSign, Loader2,
-  Check, X, Send, Clock,
+  Check, X, Send, Clock, ShieldAlert,
 } from 'lucide-react';
 
 interface JobInfo {
@@ -50,6 +51,7 @@ export default function JobDetail() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { isVerified, loading: verificationLoading } = useVerificationStatus();
 
   const [job, setJob] = useState<JobInfo | null>(null);
   const [applications, setApplications] = useState<ApplicationInfo[]>([]);
@@ -210,9 +212,26 @@ export default function JobDetail() {
 
             {/* Apply button for tutors */}
             {isTutor && job.status === 'open' && !myApp && !showForm && (
-              <Button onClick={() => setShowForm(true)} className="gap-2">
-                <Send className="h-4 w-4" /> Apply Now
-              </Button>
+              isVerified ? (
+                <Button onClick={() => setShowForm(true)} className="gap-2">
+                  <Send className="h-4 w-4" /> Apply Now
+                </Button>
+              ) : (
+                <div className="space-y-2">
+                  <div className="flex items-start gap-2 p-3 rounded-lg bg-amber-50 border border-amber-200">
+                    <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-amber-800">Verification Required</p>
+                      <p className="text-xs text-amber-600 mt-0.5">
+                        You need to upload and get your degree and background check documents approved before applying to jobs.
+                      </p>
+                    </div>
+                  </div>
+                  <Button variant="outline" onClick={() => navigate('/profile')} className="gap-2">
+                    <ShieldAlert className="h-4 w-4" /> Complete Verification
+                  </Button>
+                </div>
+              )
             )}
             {myApp && (
               <Badge variant="secondary" className="gap-1.5 px-4 py-2 text-sm">

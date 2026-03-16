@@ -17,9 +17,10 @@ import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import {
   Camera, Loader2, Plus, X, CheckCircle, Upload,
-  ExternalLink, Trash2, FileText, AlertCircle, CloudUpload,
+  ExternalLink, Trash2, FileText, AlertCircle, CloudUpload, ShieldCheck,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import TutorVerification from '@/components/TutorVerification';
 
 // ── Schemas ────────────────────────────────────────────────────────────────
 const baseSchema = z.object({
@@ -532,6 +533,19 @@ export default function EditProfile() {
                     </div>
                   )}
                 </div>
+              </div>
+            )}
+
+            {/* ── Verification (Tutor only) ── */}
+            {!isParent && (
+              <div className="bg-card border rounded-2xl p-6 space-y-5">
+                <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4" /> Verification Documents
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                  Upload your qualifications and background check to get verified and apply to tutoring jobs.
+                </p>
+                <TutorVerification />
               </div>
             )}
 

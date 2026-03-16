@@ -660,6 +660,42 @@ export type Database = {
         }
         Relationships: []
       }
+      tutor_verifications: {
+        Row: {
+          document_type: string
+          document_url: string
+          id: string
+          rejection_reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          submitted_at: string
+          tutor_id: string
+        }
+        Insert: {
+          document_type?: string
+          document_url: string
+          id?: string
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string
+          tutor_id: string
+        }
+        Update: {
+          document_type?: string
+          document_url?: string
+          id?: string
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string
+          tutor_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
