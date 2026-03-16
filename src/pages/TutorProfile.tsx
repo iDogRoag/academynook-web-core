@@ -20,7 +20,12 @@ interface TutorProfile {
   full_name: string;
   avatar_url: string | null;
   bio: string | null;
+  phone: string | null;
   address: string | null;
+  street: string | null;
+  city: string | null;
+  state: string | null;
+  zip_code: string | null;
   subjects: string[] | null;
   hourly_rate: number | null;
   experience_years: number | null;
