@@ -412,7 +412,7 @@ export default function EditProfile() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="hourly_rate">Hourly rate (£)</Label>
+                    <Label htmlFor="hourly_rate">Hourly rate ($)</Label>
                     <Input id="hourly_rate" type="number" min={0} step={0.5} {...(tutorForm.register as typeof register)('hourly_rate')} placeholder="25" />
                     {tutorForm.formState.errors.hourly_rate && <p className="text-xs text-destructive">{tutorForm.formState.errors.hourly_rate.message}</p>}
                   </div>

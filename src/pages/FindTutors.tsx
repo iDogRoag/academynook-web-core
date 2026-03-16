@@ -381,7 +381,7 @@ const FindTutors = () => {
                 )}
                 {(priceRange[0] > 0 || priceRange[1] < priceBounds.max) && (
                   <Badge variant="secondary" className="gap-1 cursor-pointer" onClick={() => setPriceRange([0, priceBounds.max])}>
-                    £{priceRange[0]}–£{priceRange[1]} <X className="h-3 w-3" />
+                    ${priceRange[0]}–${priceRange[1]} <X className="h-3 w-3" />
                   </Badge>
                 )}
                 {selectedDays.map(d => (

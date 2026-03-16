@@ -54,6 +54,7 @@ const TutorCard = ({ id, name, subject, location, rate, rating, reviews, image, 
       </Button>
     </div>
   </div>
-);
+  );
+};
 
 export default TutorCard;
