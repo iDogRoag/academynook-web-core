@@ -203,10 +203,10 @@ export default function TutorProfilePage() {
                       <span>({reviews.length} review{reviews.length !== 1 ? 's' : ''})</span>
                     </span>
                   )}
-                  {tutor.address && (
+                  {(tutor.city || tutor.state || tutor.address) && (
                     <span className="flex items-center gap-1.5">
                       <MapPin className="h-4 w-4" />
-                      {tutor.address}
+                      {[tutor.city, tutor.state].filter(Boolean).join(', ') || tutor.address}
                     </span>
                   )}
                   {tutor.experience_years != null && (
