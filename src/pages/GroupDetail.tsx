@@ -11,10 +11,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import GroupChat from '@/components/GroupChat';
+import GroupLedger from '@/components/GroupLedger';
 import {
   ArrowLeft, Users, Calendar, BookOpen, UserPlus, Check, X, Clock,
   LogOut, Loader2, Shield, MessageCircle, Briefcase, Crown, Plus,
-  MapPin, DollarSign,
+  MapPin, DollarSign, Receipt,
 } from 'lucide-react';
 
 interface GroupInfo {
@@ -315,6 +316,9 @@ export default function GroupDetail() {
               <TabsTrigger value="members" className="flex-1 gap-2">
                 <Users className="h-4 w-4" /> Members ({acceptedMembers.length})
               </TabsTrigger>
+              <TabsTrigger value="ledger" className="flex-1 gap-2">
+                <Receipt className="h-4 w-4" /> Ledger
+              </TabsTrigger>
               <TabsTrigger value="jobs" className="flex-1 gap-2">
                 <Briefcase className="h-4 w-4" /> Jobs ({jobs.length})
               </TabsTrigger>
@@ -370,6 +374,12 @@ export default function GroupDetail() {
                     ))}
                   </div>
                 )}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="ledger" className="mt-4">
+              <div className="bg-card border rounded-2xl p-6">
+                <GroupLedger groupId={group.id} isLeader={isLeader} />
               </div>
             </TabsContent>
 
