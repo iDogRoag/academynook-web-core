@@ -206,6 +206,33 @@ export default function Bookings() {
           )}
         </div>
       )}
+      {/* Review button for parents on completed sessions */}
+      {b.status === 'completed' && !isTutor && (
+        <div className="flex items-center gap-3 pt-1">
+          <ReviewDialog
+            tutorId={b.tutor_id}
+            tutorName={b.other_name}
+            bookingId={b.id}
+            existingReview={reviews[b.tutor_id] ?? null}
+            onReviewSubmitted={fetchBookings}
+          >
+            <Button size="sm" variant={reviews[b.tutor_id] ? 'outline' : 'default'} className="gap-1.5">
+              <Star className="h-3.5 w-3.5" />
+              {reviews[b.tutor_id] ? 'Edit Review' : 'Leave a Review'}
+            </Button>
+          </ReviewDialog>
+          {reviews[b.tutor_id] && (
+            <div className="flex items-center gap-1">
+              {[1, 2, 3, 4, 5].map(n => (
+                <Star
+                  key={n}
+                  className={`h-3.5 w-3.5 ${n <= reviews[b.tutor_id].rating ? 'fill-accent text-accent' : 'text-muted-foreground/30'}`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 
