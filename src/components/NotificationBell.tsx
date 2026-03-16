@@ -248,6 +248,12 @@ export default function NotificationBell() {
                 <div className="py-8 text-center text-sm text-muted-foreground">
                   No notifications yet
                 </div>
+              ) : notifications.length > 0 && (
+                <div className="border-t px-4 py-2">
+                  <Button variant="ghost" size="sm" className="w-full text-xs text-primary" onClick={() => { setOpen(false); navigate('/notifications'); }}>
+                    View all notifications
+                  </Button>
+                </div>
               ) : (
                 <div className="divide-y">
                   {notifications.map(n => (
