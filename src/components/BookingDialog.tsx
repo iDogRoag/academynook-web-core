@@ -200,7 +200,7 @@ export default function BookingDialog({ tutorUserId, tutorName, subjects, hourly
             <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 rounded-lg p-3">
               <CreditCard className="h-4 w-4 shrink-0" />
               <span>
-                Session rate: <span className="font-semibold text-foreground">£{hourlyRate}/hr</span>
+                Session rate: <span className="font-semibold text-foreground">${hourlyRate}/hr</span>
                 {' · '}You'll be redirected to secure checkout
               </span>
             </div>
