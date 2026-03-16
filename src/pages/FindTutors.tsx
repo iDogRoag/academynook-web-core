@@ -181,6 +181,17 @@ const FindTutors = () => {
       result = result.filter(t => t.verified);
     }
 
+    // Location filter
+    if (locationFilter.trim()) {
+      const q = locationFilter.toLowerCase();
+      result = result.filter(t =>
+        (t.city ?? '').toLowerCase().includes(q) ||
+        (t.state ?? '').toLowerCase().includes(q) ||
+        (t.zip_code ?? '').includes(q) ||
+        (t.address ?? '').toLowerCase().includes(q)
+      );
+    }
+
     // Sort
     switch (sortBy) {
       case 'name':
