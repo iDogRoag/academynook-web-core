@@ -51,6 +51,7 @@ const FindTutors = () => {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200]);
   const [selectedDays, setSelectedDays] = useState<number[]>([]);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [locationFilter, setLocationFilter] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('rating');
   const [filtersOpen, setFiltersOpen] = useState(false);
 
