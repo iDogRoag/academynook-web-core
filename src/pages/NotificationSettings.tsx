@@ -35,6 +35,12 @@ export default function NotificationSettings() {
       icon: <CalendarDays className="h-5 w-5 text-primary" />,
     },
     {
+      key: 'paymentNotifs' as const,
+      label: 'Payments',
+      desc: 'Payment releases, escrow confirmations, and receipts',
+      icon: <CreditCard className="h-5 w-5 text-primary" />,
+    },
+    {
       key: 'groupNotifs' as const,
       label: 'Study groups',
       desc: 'Join requests, acceptances, and schedule changes',
