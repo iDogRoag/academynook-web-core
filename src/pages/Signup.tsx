@@ -11,6 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { lovable } from '@/integrations/lovable/index';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import AddressFields from '@/components/AddressFields';
 
 const signupSchema = z.object({
   full_name: z.string().trim().min(2, 'Full name must be at least 2 characters').max(100),
@@ -30,6 +31,7 @@ const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [address, setAddress] = useState({ street: '', city: '', state: '', zipCode: '' });
   const navigate = useNavigate();
 
   const { register, handleSubmit, formState: { errors } } = useForm<SignupFormData>({
@@ -47,12 +49,17 @@ const Signup = () => {
           data: {
             full_name: data.full_name,
             user_type: userType,
+            street: address.street || undefined,
+            city: address.city || undefined,
+            state: address.state || undefined,
+            zip_code: address.zipCode || undefined,
           },
         },
       });
 
       if (error) throw error;
 
+      // Update profile with address fields after signup
       toast.success('Account created! Please check your email to verify your account.');
       navigate('/login');
     } catch (error: unknown) {
@@ -150,6 +157,15 @@ const Signup = () => {
               />
               {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
             </div>
+
+            {/* Address fields */}
+            <AddressFields
+              street={address.street}
+              city={address.city}
+              state={address.state}
+              zipCode={address.zipCode}
+              onChange={setAddress}
+            />
 
             <div className="space-y-1.5">
               <Label htmlFor="password">Password</Label>
