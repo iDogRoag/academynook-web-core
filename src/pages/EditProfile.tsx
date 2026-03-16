@@ -171,6 +171,12 @@ export default function EditProfile() {
     setAvatarUrl(profile.avatar_url ?? null);
     setSubjects(profile.subjects ?? []);
     setSavedCerts(profile.certifications ?? []);
+    setAddressFields({
+      street: profile.street ?? '',
+      city: profile.city ?? '',
+      state: profile.state ?? '',
+      zipCode: profile.zip_code ?? '',
+    });
   }, [profile]);
 
   // ── Avatar ───────────────────────────────────────────────────────────────
