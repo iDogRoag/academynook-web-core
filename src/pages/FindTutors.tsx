@@ -243,6 +243,20 @@ const FindTutors = () => {
         </div>
       </div>
 
+      {/* Location */}
+      <div className="space-y-3">
+        <h4 className="text-sm font-semibold text-foreground">Location</h4>
+        <div className="relative">
+          <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+          <Input
+            placeholder="City, state, or zip..."
+            className="pl-9 text-sm"
+            value={locationFilter}
+            onChange={e => setLocationFilter(e.target.value)}
+          />
+        </div>
+      </div>
+
       {/* Rating */}
       <div className="space-y-3">
         <h4 className="text-sm font-semibold text-foreground">Minimum Rating</h4>
