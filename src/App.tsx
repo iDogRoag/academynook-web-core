@@ -85,6 +85,9 @@ const App = () => (
             <Route path="/settings/notifications" element={
               <ProtectedRoute><NotificationSettings /></ProtectedRoute>
             } />
+            <Route path="/earnings" element={
+              <ProtectedRoute><TutorEarnings /></ProtectedRoute>
+            } />
 
             {/* Admin routes */}
             <Route path="/admin" element={
