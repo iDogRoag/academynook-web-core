@@ -377,6 +377,12 @@ export default function GroupDetail() {
               </div>
             </TabsContent>
 
+            <TabsContent value="ledger" className="mt-4">
+              <div className="bg-card border rounded-2xl p-6">
+                <GroupLedger groupId={group.id} isLeader={isLeader} />
+              </div>
+            </TabsContent>
+
             <TabsContent value="jobs" className="mt-4">
               <div className="bg-card border rounded-2xl p-6 space-y-4">
                 {jobs.length === 0 ? (
