@@ -178,10 +178,26 @@ export default function AIChatbot() {
           {/* Messages */}
           <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3">
             {messages.length === 0 && (
-              <div className="text-center text-muted-foreground text-sm py-8 space-y-2">
+              <div className="text-center text-muted-foreground text-sm py-6 space-y-4">
                 <Bot className="h-10 w-10 mx-auto text-primary/40" />
                 <p className="font-medium">Hi! I'm your AcademyNook assistant.</p>
                 <p>Ask me about finding tutors, study groups, bookings, or anything else!</p>
+                <div className="flex flex-wrap justify-center gap-2 pt-2">
+                  {[
+                    { label: "🔍 Find a tutor", msg: "How do I find the right tutor for my child?" },
+                    { label: "👥 How do groups work?", msg: "How do study groups work on AcademyNook?" },
+                    { label: "💰 Pricing info", msg: "How does pricing and payment work?" },
+                    { label: "📅 Booking a session", msg: "How do I book a tutoring session?" },
+                  ].map((chip) => (
+                    <button
+                      key={chip.label}
+                      onClick={() => { setInput(chip.msg); }}
+                      className="rounded-full border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/10 transition-colors"
+                    >
+                      {chip.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
             {messages.map((msg, i) => (
