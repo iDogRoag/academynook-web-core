@@ -98,6 +98,9 @@ const App = () => (
             <Route path="/admin/compliance" element={
               <AdminRoute><AdminCompliance /></AdminRoute>
             } />
+            <Route path="/admin/verifications" element={
+              <AdminRoute><AdminVerifications /></AdminRoute>
+            } />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
