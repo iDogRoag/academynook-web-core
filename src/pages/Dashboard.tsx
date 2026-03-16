@@ -388,7 +388,7 @@ const Dashboard = () => {
                     </div>
                     {standardAlerts.length > 4 && (
                       <button
-                        onClick={() => navigate('/settings/notifications')}
+                        onClick={() => navigate('/notifications')}
                         className="text-xs text-primary hover:underline flex items-center gap-1"
                       >
                         View all notifications <ArrowRight className="h-3 w-3" />
