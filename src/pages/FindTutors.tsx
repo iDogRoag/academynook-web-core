@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import {
   Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger,
 } from "@/components/ui/sheet";
-import { Search, SlidersHorizontal, Star, X, BadgeCheck } from "lucide-react";
+import { Search, SlidersHorizontal, Star, X, BadgeCheck, MapPin } from "lucide-react";
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 
@@ -21,6 +21,9 @@ interface TutorData {
   full_name: string;
   avatar_url: string | null;
   address: string | null;
+  city: string | null;
+  state: string | null;
+  zip_code: string | null;
   subjects: string[] | null;
   hourly_rate: number | null;
   verified: boolean | null;
@@ -48,6 +51,7 @@ const FindTutors = () => {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200]);
   const [selectedDays, setSelectedDays] = useState<number[]>([]);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [locationFilter, setLocationFilter] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('rating');
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -70,7 +74,7 @@ const FindTutors = () => {
 
       const { data: profiles, error } = await supabase
         .from('profiles')
-        .select('id, user_id, full_name, avatar_url, address, subjects, hourly_rate, verified, experience_years')
+        .select('id, user_id, full_name, avatar_url, address, city, state, zip_code, subjects, hourly_rate, verified, experience_years')
         .eq('user_type', 'tutor')
         .order('full_name');
 
@@ -122,6 +126,7 @@ const FindTutors = () => {
     priceRange[0] > 0 || priceRange[1] < priceBounds.max,
     selectedDays.length > 0,
     verifiedOnly,
+    locationFilter.trim().length > 0,
   ].filter(Boolean).length;
 
   const clearFilters = () => {
@@ -130,6 +135,7 @@ const FindTutors = () => {
     setPriceRange([0, priceBounds.max]);
     setSelectedDays([]);
     setVerifiedOnly(false);
+    setLocationFilter('');
   };
 
   const filtered = useMemo(() => {
@@ -175,6 +181,17 @@ const FindTutors = () => {
       result = result.filter(t => t.verified);
     }
 
+    // Location filter
+    if (locationFilter.trim()) {
+      const q = locationFilter.toLowerCase();
+      result = result.filter(t =>
+        (t.city ?? '').toLowerCase().includes(q) ||
+        (t.state ?? '').toLowerCase().includes(q) ||
+        (t.zip_code ?? '').includes(q) ||
+        (t.address ?? '').toLowerCase().includes(q)
+      );
+    }
+
     // Sort
     switch (sortBy) {
       case 'name':
@@ -195,7 +212,7 @@ const FindTutors = () => {
     }
 
     return result;
-  }, [tutors, search, selectedSubjects, minRating, priceRange, selectedDays, verifiedOnly, sortBy]);
+  }, [tutors, search, selectedSubjects, minRating, priceRange, selectedDays, verifiedOnly, locationFilter, sortBy]);
 
   const toggleSubject = (s: string) => {
     setSelectedSubjects(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]);
@@ -223,6 +240,20 @@ const FindTutors = () => {
               {s}
             </Badge>
           ))}
+        </div>
+      </div>
+
+      {/* Location */}
+      <div className="space-y-3">
+        <h4 className="text-sm font-semibold text-foreground">Location</h4>
+        <div className="relative">
+          <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+          <Input
+            placeholder="City, state, or zip..."
+            className="pl-9 text-sm"
+            value={locationFilter}
+            onChange={e => setLocationFilter(e.target.value)}
+          />
         </div>
       </div>
 
@@ -394,6 +425,11 @@ const FindTutors = () => {
                     <BadgeCheck className="h-3 w-3" /> Verified <X className="h-3 w-3" />
                   </Badge>
                 )}
+                {locationFilter.trim() && (
+                  <Badge variant="secondary" className="gap-1 cursor-pointer" onClick={() => setLocationFilter('')}>
+                    <MapPin className="h-3 w-3" /> {locationFilter} <X className="h-3 w-3" />
+                  </Badge>
+                )}
                 <button className="text-xs text-muted-foreground hover:text-foreground" onClick={clearFilters}>
                   Clear all
                 </button>
@@ -449,7 +485,7 @@ const FindTutors = () => {
                           id={tutor.id}
                           name={tutor.full_name}
                           subject={(tutor.subjects ?? []).slice(0, 2).join(', ') || 'Various subjects'}
-                          location={tutor.address ?? ''}
+                          location={[tutor.city, tutor.state].filter(Boolean).join(', ') || tutor.address || ''}
                           rate={tutor.hourly_rate ?? 0}
                           rating={tutor.avgRating}
                           reviews={tutor.reviewCount}
