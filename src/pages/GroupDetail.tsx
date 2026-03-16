@@ -11,10 +11,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import GroupChat from '@/components/GroupChat';
+import GroupLedger from '@/components/GroupLedger';
 import {
   ArrowLeft, Users, Calendar, BookOpen, UserPlus, Check, X, Clock,
   LogOut, Loader2, Shield, MessageCircle, Briefcase, Crown, Plus,
-  MapPin, DollarSign,
+  MapPin, DollarSign, Receipt,
 } from 'lucide-react';
 
 interface GroupInfo {
