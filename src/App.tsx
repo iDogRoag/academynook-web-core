@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -26,7 +27,7 @@ import JobBoard from "./pages/JobBoard";
 import JobDetail from "./pages/JobDetail";
 import CreateJobPosting from "./pages/CreateJobPosting";
 import SessionCalendar from "./pages/SessionCalendar";
-import TutorEarnings from "./pages/TutorEarnings";
+const TutorEarnings = lazy(() => import("./pages/TutorEarnings"));
 import NotFound from "./pages/NotFound";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
@@ -86,7 +87,7 @@ const App = () => (
               <ProtectedRoute><NotificationSettings /></ProtectedRoute>
             } />
             <Route path="/earnings" element={
-              <ProtectedRoute><TutorEarnings /></ProtectedRoute>
+              <ProtectedRoute><Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading…</div>}><TutorEarnings /></Suspense></ProtectedRoute>
             } />
 
             {/* Admin routes */}
