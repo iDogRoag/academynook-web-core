@@ -502,6 +502,7 @@ export type Database = {
           avatar_url: string | null
           bio: string | null
           certifications: string[] | null
+          city: string | null
           created_at: string
           experience_years: number | null
           full_name: string
@@ -509,6 +510,8 @@ export type Database = {
           id: string
           number_of_children: number | null
           phone: string | null
+          state: string | null
+          street: string | null
           subjects: string[] | null
           suspended: boolean | null
           suspended_reason: string | null
@@ -516,12 +519,14 @@ export type Database = {
           user_id: string
           user_type: string
           verified: boolean | null
+          zip_code: string | null
         }
         Insert: {
           address?: string | null
           avatar_url?: string | null
           bio?: string | null
           certifications?: string[] | null
+          city?: string | null
           created_at?: string
           experience_years?: number | null
           full_name: string
@@ -529,6 +534,8 @@ export type Database = {
           id?: string
           number_of_children?: number | null
           phone?: string | null
+          state?: string | null
+          street?: string | null
           subjects?: string[] | null
           suspended?: boolean | null
           suspended_reason?: string | null
@@ -536,12 +543,14 @@ export type Database = {
           user_id: string
           user_type: string
           verified?: boolean | null
+          zip_code?: string | null
         }
         Update: {
           address?: string | null
           avatar_url?: string | null
           bio?: string | null
           certifications?: string[] | null
+          city?: string | null
           created_at?: string
           experience_years?: number | null
           full_name?: string
@@ -549,6 +558,8 @@ export type Database = {
           id?: string
           number_of_children?: number | null
           phone?: string | null
+          state?: string | null
+          street?: string | null
           subjects?: string[] | null
           suspended?: boolean | null
           suspended_reason?: string | null
@@ -556,6 +567,7 @@ export type Database = {
           user_id?: string
           user_type?: string
           verified?: boolean | null
+          zip_code?: string | null
         }
         Relationships: []
       }
