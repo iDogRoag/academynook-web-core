@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { useLocation } from "react-router-dom";
 import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -9,11 +10,13 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-chat`;
 
 async function streamChat({
   messages,
+  currentPage,
   onDelta,
   onDone,
   signal,
 }: {
   messages: Msg[];
+  currentPage: string;
   onDelta: (text: string) => void;
   onDone: () => void;
   signal?: AbortSignal;
@@ -24,7 +27,7 @@ async function streamChat({
       "Content-Type": "application/json",
       Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
     },
-    body: JSON.stringify({ messages }),
+    body: JSON.stringify({ messages, currentPage }),
     signal,
   });
 
@@ -100,6 +103,7 @@ function renderMarkdown(text: string) {
 }
 
 export default function AIChatbot() {
+  const location = useLocation();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -139,6 +143,7 @@ export default function AIChatbot() {
     try {
       await streamChat({
         messages: [...messages, userMsg],
+        currentPage: location.pathname,
         onDelta: upsert,
         onDone: () => setIsLoading(false),
       });
