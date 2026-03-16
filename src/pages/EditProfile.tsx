@@ -17,9 +17,10 @@ import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import {
   Camera, Loader2, Plus, X, CheckCircle, Upload,
-  ExternalLink, Trash2, FileText, AlertCircle, CloudUpload,
+  ExternalLink, Trash2, FileText, AlertCircle, CloudUpload, ShieldCheck,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import TutorVerification from '@/components/TutorVerification';
 
 // ── Schemas ────────────────────────────────────────────────────────────────
 const baseSchema = z.object({
