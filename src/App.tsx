@@ -31,6 +31,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminDisputes from "./pages/admin/AdminDisputes";
 import AdminCompliance from "./pages/admin/AdminCompliance";
+import AdminVerifications from "./pages/admin/AdminVerifications";
 
 const queryClient = new QueryClient();
 
