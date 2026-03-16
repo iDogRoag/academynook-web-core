@@ -12,9 +12,10 @@ import { Label } from '@/components/ui/label';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
+import { useVerificationStatus } from '@/components/TutorVerification';
 import {
   ArrowLeft, Briefcase, MapPin, Users, DollarSign, Loader2,
-  Check, X, Send, Clock,
+  Check, X, Send, Clock, ShieldAlert,
 } from 'lucide-react';
 
 interface JobInfo {
