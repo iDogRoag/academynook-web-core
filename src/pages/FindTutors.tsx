@@ -126,6 +126,7 @@ const FindTutors = () => {
     priceRange[0] > 0 || priceRange[1] < priceBounds.max,
     selectedDays.length > 0,
     verifiedOnly,
+    locationFilter.trim().length > 0,
   ].filter(Boolean).length;
 
   const clearFilters = () => {
@@ -134,6 +135,7 @@ const FindTutors = () => {
     setPriceRange([0, priceBounds.max]);
     setSelectedDays([]);
     setVerifiedOnly(false);
+    setLocationFilter('');
   };
 
   const filtered = useMemo(() => {
