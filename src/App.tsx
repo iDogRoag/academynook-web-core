@@ -30,6 +30,7 @@ import CreateJobPosting from "./pages/CreateJobPosting";
 import SessionCalendar from "./pages/SessionCalendar";
 const TutorEarnings = lazy(() => import("./pages/TutorEarnings"));
 import NotFound from "./pages/NotFound";
+import AIChatbot from "./components/AIChatbot";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminDisputes from "./pages/admin/AdminDisputes";
