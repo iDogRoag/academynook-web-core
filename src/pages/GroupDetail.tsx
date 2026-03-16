@@ -316,6 +316,9 @@ export default function GroupDetail() {
               <TabsTrigger value="members" className="flex-1 gap-2">
                 <Users className="h-4 w-4" /> Members ({acceptedMembers.length})
               </TabsTrigger>
+              <TabsTrigger value="ledger" className="flex-1 gap-2">
+                <Receipt className="h-4 w-4" /> Ledger
+              </TabsTrigger>
               <TabsTrigger value="jobs" className="flex-1 gap-2">
                 <Briefcase className="h-4 w-4" /> Jobs ({jobs.length})
               </TabsTrigger>
