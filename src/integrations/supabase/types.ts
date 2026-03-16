@@ -51,6 +51,7 @@ export type Database = {
           booking_date: string
           created_at: string
           end_time: string
+          group_id: string | null
           id: string
           notes: string | null
           parent_id: string
@@ -64,6 +65,7 @@ export type Database = {
           booking_date: string
           created_at?: string
           end_time: string
+          group_id?: string | null
           id?: string
           notes?: string | null
           parent_id: string
@@ -77,6 +79,7 @@ export type Database = {
           booking_date?: string
           created_at?: string
           end_time?: string
+          group_id?: string | null
           id?: string
           notes?: string | null
           parent_id?: string
@@ -86,7 +89,15 @@ export type Database = {
           tutor_id?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "bookings_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       compliance_logs: {
         Row: {
