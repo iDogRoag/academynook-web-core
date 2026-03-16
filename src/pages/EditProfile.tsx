@@ -370,16 +370,17 @@ export default function EditProfile() {
                 <Input id="full_name" {...register('full_name')} placeholder="Jane Smith" />
                 {errors.full_name && <p className="text-xs text-destructive">{errors.full_name.message}</p>}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-2">
+              <div className="space-y-2">
                   <Label htmlFor="phone">Phone number</Label>
-                  <Input id="phone" {...register('phone')} placeholder="+44 7700 000000" />
+                  <Input id="phone" {...register('phone')} placeholder="+1 (555) 000-0000" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="address">Location / Address</Label>
-                  <Input id="address" {...register('address')} placeholder="London, UK" />
-                </div>
-              </div>
+              <AddressFields
+                street={addressFields.street}
+                city={addressFields.city}
+                state={addressFields.state}
+                zipCode={addressFields.zipCode}
+                onChange={setAddressFields}
+              />
               <div className="space-y-2">
                 <Label htmlFor="bio">Bio</Label>
                 <Textarea
