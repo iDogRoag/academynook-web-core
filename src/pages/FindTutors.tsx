@@ -485,7 +485,7 @@ const FindTutors = () => {
                           id={tutor.id}
                           name={tutor.full_name}
                           subject={(tutor.subjects ?? []).slice(0, 2).join(', ') || 'Various subjects'}
-                          location={tutor.address ?? ''}
+                          location={[tutor.city, tutor.state].filter(Boolean).join(', ') || tutor.address || ''}
                           rate={tutor.hourly_rate ?? 0}
                           rating={tutor.avgRating}
                           reviews={tutor.reviewCount}
