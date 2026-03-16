@@ -1,8 +1,7 @@
-import { useState } from 'react';
-import { Loader2, Search } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Loader2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 
 interface AddressFieldsProps {
@@ -21,41 +20,42 @@ interface AddressFieldsProps {
 
 export default function AddressFields({ street, city, state, zipCode, onChange, errors }: AddressFieldsProps) {
   const [lookingUp, setLookingUp] = useState(false);
+  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
 
-  const set = (key: keyof AddressFieldsProps extends 'onChange' | 'errors' ? never : string, value: string) => {
+  const set = (key: string, value: string) => {
     onChange({ street, city, state, zipCode, [key]: value });
   };
 
-  const lookupZip = async () => {
+  // Auto-lookup when zip code reaches 5 digits
+  useEffect(() => {
     const zip = zipCode.trim();
-    if (!zip) {
-      toast.error('Please enter a zip code first.');
-      return;
-    }
-    setLookingUp(true);
-    try {
-      const res = await fetch(`https://api.zippopotam.us/us/${encodeURIComponent(zip)}`);
-      if (!res.ok) {
-        toast.error('Zip code not found. Please check and try again.');
-        return;
+    if (!/^\d{5}$/.test(zip)) return;
+
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(async () => {
+      setLookingUp(true);
+      try {
+        const res = await fetch(`https://api.zippopotam.us/us/${zip}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const place = data.places?.[0];
+        if (place) {
+          onChange({
+            street,
+            zipCode: zip,
+            city: place['place name'] ?? city,
+            state: place['state abbreviation'] ?? place.state ?? state,
+          });
+        }
+      } catch {
+        // silently fail
+      } finally {
+        setLookingUp(false);
       }
-      const data = await res.json();
-      const place = data.places?.[0];
-      if (place) {
-        onChange({
-          street,
-          zipCode: zip,
-          city: place['place name'] ?? city,
-          state: place['state abbreviation'] ?? place.state ?? state,
-        });
-        toast.success(`Found: ${place['place name']}, ${place['state abbreviation']}`);
-      }
-    } catch {
-      toast.error('Could not look up zip code. Please try again.');
-    } finally {
-      setLookingUp(false);
-    }
-  };
+    }, 400);
+
+    return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
+  }, [zipCode]);
 
   return (
     <div className="space-y-4">
@@ -73,25 +73,16 @@ export default function AddressFields({ street, city, state, zipCode, onChange, 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="space-y-2">
           <Label htmlFor="zip_code">Zip code</Label>
-          <div className="flex gap-2">
+          <div className="relative">
             <Input
               id="zip_code"
               value={zipCode}
               onChange={e => set('zipCode', e.target.value)}
               placeholder="10001"
-              className="flex-1"
-              onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); lookupZip(); } }}
             />
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              onClick={lookupZip}
-              disabled={lookingUp || !zipCode.trim()}
-              title="Auto-fill city & state"
-            >
-              {lookingUp ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
-            </Button>
+            {lookingUp && (
+              <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-muted-foreground" />
+            )}
           </div>
           {errors?.zipCode && <p className="text-xs text-destructive">{errors.zipCode}</p>}
         </div>
