@@ -425,6 +425,11 @@ const FindTutors = () => {
                     <BadgeCheck className="h-3 w-3" /> Verified <X className="h-3 w-3" />
                   </Badge>
                 )}
+                {locationFilter.trim() && (
+                  <Badge variant="secondary" className="gap-1 cursor-pointer" onClick={() => setLocationFilter('')}>
+                    <MapPin className="h-3 w-3" /> {locationFilter} <X className="h-3 w-3" />
+                  </Badge>
+                )}
                 <button className="text-xs text-muted-foreground hover:text-foreground" onClick={clearFilters}>
                   Clear all
                 </button>
