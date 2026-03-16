@@ -21,6 +21,9 @@ interface TutorData {
   full_name: string;
   avatar_url: string | null;
   address: string | null;
+  city: string | null;
+  state: string | null;
+  zip_code: string | null;
   subjects: string[] | null;
   hourly_rate: number | null;
   verified: boolean | null;
