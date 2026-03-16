@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import TutorVerification from '@/components/TutorVerification';
+import AddressFields from '@/components/AddressFields';
 
 // ── Schemas ────────────────────────────────────────────────────────────────
 const baseSchema = z.object({
