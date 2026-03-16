@@ -6,9 +6,10 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { CalendarDays, Clock, CheckCircle2, XCircle, Loader2 } from 'lucide-react';
+import { CalendarDays, Clock, CheckCircle2, XCircle, Loader2, Star } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import SessionNotes from '@/components/SessionNotes';
+import ReviewDialog from '@/components/ReviewDialog';
 
 interface Booking {
   id: string;
@@ -35,6 +36,7 @@ export default function Bookings() {
   const { user, profile } = useAuth();
   const { toast } = useToast();
   const [bookings, setBookings] = useState<Booking[]>([]);
+  const [reviews, setReviews] = useState<Record<string, { id: string; rating: number; comment: string | null }>>({});
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState<string | null>(null);
 
@@ -68,6 +70,24 @@ export default function Bookings() {
           other_name: nameMap.get((b as any)[otherCol]) ?? 'Unknown',
         }))
       );
+
+      // Fetch existing reviews by this parent for tutors in completed bookings
+      if (!isTutor) {
+        const completedTutorIds = [...new Set(data.filter(b => b.status === 'completed').map(b => b.tutor_id))];
+        if (completedTutorIds.length > 0) {
+          const { data: existingReviews } = await supabase
+            .from('reviews')
+            .select('id, rating, comment, tutor_id')
+            .eq('reviewer_id', user.id)
+            .in('tutor_id', completedTutorIds);
+
+          const reviewMap: Record<string, { id: string; rating: number; comment: string | null }> = {};
+          (existingReviews ?? []).forEach(r => {
+            reviewMap[r.tutor_id] = { id: r.id, rating: r.rating, comment: r.comment };
+          });
+          setReviews(reviewMap);
+        }
+      }
     } else {
       setBookings([]);
     }
@@ -183,6 +203,33 @@ export default function Bookings() {
             >
               <CheckCircle2 className="h-3.5 w-3.5" /> Mark Complete
             </Button>
+          )}
+        </div>
+      )}
+      {/* Review button for parents on completed sessions */}
+      {b.status === 'completed' && !isTutor && (
+        <div className="flex items-center gap-3 pt-1">
+          <ReviewDialog
+            tutorId={b.tutor_id}
+            tutorName={b.other_name}
+            bookingId={b.id}
+            existingReview={reviews[b.tutor_id] ?? null}
+            onReviewSubmitted={fetchBookings}
+          >
+            <Button size="sm" variant={reviews[b.tutor_id] ? 'outline' : 'default'} className="gap-1.5">
+              <Star className="h-3.5 w-3.5" />
+              {reviews[b.tutor_id] ? 'Edit Review' : 'Leave a Review'}
+            </Button>
+          </ReviewDialog>
+          {reviews[b.tutor_id] && (
+            <div className="flex items-center gap-1">
+              {[1, 2, 3, 4, 5].map(n => (
+                <Star
+                  key={n}
+                  className={`h-3.5 w-3.5 ${n <= reviews[b.tutor_id].rating ? 'fill-accent text-accent' : 'text-muted-foreground/30'}`}
+                />
+              ))}
+            </div>
           )}
         </div>
       )}
