@@ -212,7 +212,7 @@ const FindTutors = () => {
     }
 
     return result;
-  }, [tutors, search, selectedSubjects, minRating, priceRange, selectedDays, verifiedOnly, sortBy]);
+  }, [tutors, search, selectedSubjects, minRating, priceRange, selectedDays, verifiedOnly, locationFilter, sortBy]);
 
   const toggleSubject = (s: string) => {
     setSelectedSubjects(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]);
