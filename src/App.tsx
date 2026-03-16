@@ -87,7 +87,7 @@ const App = () => (
               <ProtectedRoute><NotificationSettings /></ProtectedRoute>
             } />
             <Route path="/earnings" element={
-              <ProtectedRoute><TutorEarnings /></ProtectedRoute>
+              <ProtectedRoute><Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading…</div>}><TutorEarnings /></Suspense></ProtectedRoute>
             } />
 
             {/* Admin routes */}
