@@ -9,6 +9,10 @@ export interface Profile {
   bio: string | null;
   phone: string | null;
   address: string | null;
+  street: string | null;
+  city: string | null;
+  state: string | null;
+  zip_code: string | null;
   // Parent fields
   number_of_children: number | null;
   // Tutor fields

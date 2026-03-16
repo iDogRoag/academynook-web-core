@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import TutorVerification from '@/components/TutorVerification';
+import AddressFields from '@/components/AddressFields';
 
 // ── Schemas ────────────────────────────────────────────────────────────────
 const baseSchema = z.object({
@@ -117,6 +118,12 @@ export default function EditProfile() {
   const [subjectInput, setSubjectInput] = useState('');
   const [saving, setSaving] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
+  const [addressFields, setAddressFields] = useState({
+    street: profile?.street ?? '',
+    city: profile?.city ?? '',
+    state: profile?.state ?? '',
+    zipCode: profile?.zip_code ?? '',
+  });
 
   // Saved certifications (already persisted in profile)
   const [savedCerts, setSavedCerts] = useState<string[]>(profile?.certifications ?? []);
@@ -164,6 +171,12 @@ export default function EditProfile() {
     setAvatarUrl(profile.avatar_url ?? null);
     setSubjects(profile.subjects ?? []);
     setSavedCerts(profile.certifications ?? []);
+    setAddressFields({
+      street: profile.street ?? '',
+      city: profile.city ?? '',
+      state: profile.state ?? '',
+      zipCode: profile.zip_code ?? '',
+    });
   }, [profile]);
 
   // ── Avatar ───────────────────────────────────────────────────────────────
@@ -272,6 +285,10 @@ export default function EditProfile() {
         full_name: data.full_name,
         phone: (data.phone as string) || null,
         address: (data.address as string) || null,
+        street: addressFields.street || null,
+        city: addressFields.city || null,
+        state: addressFields.state || null,
+        zip_code: addressFields.zipCode || null,
         bio: (data.bio as string) || null,
         avatar_url: avatarUrl,
         updated_at: new Date().toISOString(),
@@ -353,16 +370,17 @@ export default function EditProfile() {
                 <Input id="full_name" {...register('full_name')} placeholder="Jane Smith" />
                 {errors.full_name && <p className="text-xs text-destructive">{errors.full_name.message}</p>}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-2">
+              <div className="space-y-2">
                   <Label htmlFor="phone">Phone number</Label>
-                  <Input id="phone" {...register('phone')} placeholder="+44 7700 000000" />
+                  <Input id="phone" {...register('phone')} placeholder="+1 (555) 000-0000" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="address">Location / Address</Label>
-                  <Input id="address" {...register('address')} placeholder="London, UK" />
-                </div>
-              </div>
+              <AddressFields
+                street={addressFields.street}
+                city={addressFields.city}
+                state={addressFields.state}
+                zipCode={addressFields.zipCode}
+                onChange={setAddressFields}
+              />
               <div className="space-y-2">
                 <Label htmlFor="bio">Bio</Label>
                 <Textarea
