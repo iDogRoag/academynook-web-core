@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
-import { Bell, Check, CheckCheck, CalendarDays, Trash2, Settings, Volume2, VolumeX, BellRing, BellOff, Users, MessageSquare, ArrowLeft } from 'lucide-react';
+import { Bell, Check, CheckCheck, CalendarDays, Trash2, Settings, Volume2, VolumeX, BellRing, BellOff, Users, MessageSquare, CreditCard, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -158,6 +158,7 @@ export default function NotificationBell() {
       case 'booking': return <CalendarDays className="h-4 w-4 text-primary shrink-0" />;
       case 'group': return <Users className="h-4 w-4 text-accent-foreground shrink-0" />;
       case 'message': return <MessageSquare className="h-4 w-4 text-secondary-foreground shrink-0" />;
+      case 'payment': return <CreditCard className="h-4 w-4 text-primary shrink-0" />;
       default: return <Bell className="h-4 w-4 text-muted-foreground shrink-0" />;
     }
   };
@@ -291,6 +292,13 @@ export default function NotificationBell() {
                 </div>
               )}
             </ScrollArea>
+            {notifications.length > 0 && (
+              <div className="border-t px-4 py-2">
+                <Button variant="ghost" size="sm" className="w-full text-xs text-primary" onClick={() => { setOpen(false); navigate('/notifications'); }}>
+                  View all notifications
+                </Button>
+              </div>
+            )}
           </>
         )}
       </PopoverContent>

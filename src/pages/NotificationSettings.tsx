@@ -3,7 +3,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { ArrowLeft, Volume2, VolumeX, BellRing, BellOff, CalendarDays, Users, MessageSquare } from 'lucide-react';
+import { ArrowLeft, Volume2, VolumeX, BellRing, BellOff, CalendarDays, Users, MessageSquare, CreditCard } from 'lucide-react';
 import { useNotificationPreferences } from '@/hooks/use-notification-preferences';
 
 export default function NotificationSettings() {
@@ -33,6 +33,12 @@ export default function NotificationSettings() {
       label: 'Bookings',
       desc: 'New requests, confirmations, and cancellations',
       icon: <CalendarDays className="h-5 w-5 text-primary" />,
+    },
+    {
+      key: 'paymentNotifs' as const,
+      label: 'Payments',
+      desc: 'Payment releases, escrow confirmations, and receipts',
+      icon: <CreditCard className="h-5 w-5 text-primary" />,
     },
     {
       key: 'groupNotifs' as const,

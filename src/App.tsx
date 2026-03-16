@@ -23,6 +23,7 @@ import CreateGroup from "./pages/CreateGroup";
 import GroupDetail from "./pages/GroupDetail";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import NotificationSettings from "./pages/NotificationSettings";
+import Notifications from "./pages/Notifications";
 import JobBoard from "./pages/JobBoard";
 import JobDetail from "./pages/JobDetail";
 import CreateJobPosting from "./pages/CreateJobPosting";
@@ -82,6 +83,9 @@ const App = () => (
             } />
             <Route path="/jobs/new" element={
               <ProtectedRoute><CreateJobPosting /></ProtectedRoute>
+            } />
+            <Route path="/notifications" element={
+              <ProtectedRoute><Notifications /></ProtectedRoute>
             } />
             <Route path="/settings/notifications" element={
               <ProtectedRoute><NotificationSettings /></ProtectedRoute>

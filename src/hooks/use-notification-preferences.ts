@@ -6,6 +6,7 @@ export interface NotificationPreferences {
   bookingNotifs: boolean;
   groupNotifs: boolean;
   messageNotifs: boolean;
+  paymentNotifs: boolean;
 }
 
 const STORAGE_KEY = 'notification-preferences';
@@ -16,6 +17,7 @@ const defaults: NotificationPreferences = {
   bookingNotifs: true,
   groupNotifs: true,
   messageNotifs: true,
+  paymentNotifs: true,
 };
 
 function load(): NotificationPreferences {
@@ -45,6 +47,7 @@ export function useNotificationPreferences() {
       case 'booking': return current.bookingNotifs;
       case 'group': return current.groupNotifs;
       case 'message': return current.messageNotifs;
+      case 'payment': return current.paymentNotifs;
       default: return true;
     }
   }, []);
