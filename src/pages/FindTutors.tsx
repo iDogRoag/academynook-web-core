@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import {
   Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger,
 } from "@/components/ui/sheet";
-import { Search, SlidersHorizontal, Star, X, BadgeCheck } from "lucide-react";
+import { Search, SlidersHorizontal, Star, X, BadgeCheck, MapPin } from "lucide-react";
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 
