@@ -74,7 +74,7 @@ const FindTutors = () => {
 
       const { data: profiles, error } = await supabase
         .from('profiles')
-        .select('id, user_id, full_name, avatar_url, address, subjects, hourly_rate, verified, experience_years')
+        .select('id, user_id, full_name, avatar_url, address, city, state, zip_code, subjects, hourly_rate, verified, experience_years')
         .eq('user_type', 'tutor')
         .order('full_name');
 
