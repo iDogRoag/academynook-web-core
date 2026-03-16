@@ -18,31 +18,31 @@ const Footer = () => (
           <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider opacity-60">For Parents</h4>
           <ul className="space-y-2 text-sm opacity-80">
             <li><Link to="/find-tutors" className="hover:opacity-100 transition-opacity">Find Tutors</Link></li>
-            <li><Link to="#" className="hover:opacity-100 transition-opacity">Create a Group</Link></li>
-            <li><Link to="#" className="hover:opacity-100 transition-opacity">How It Works</Link></li>
-            <li><Link to="#" className="hover:opacity-100 transition-opacity">Pricing</Link></li>
+            <li><Link to="/groups/new" className="hover:opacity-100 transition-opacity">Create a Group</Link></li>
+            <li><Link to="/#how-it-works" className="hover:opacity-100 transition-opacity">How It Works</Link></li>
+            <li><Link to="/signup" className="hover:opacity-100 transition-opacity">Pricing</Link></li>
           </ul>
         </div>
         <div>
           <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider opacity-60">For Tutors</h4>
           <ul className="space-y-2 text-sm opacity-80">
-            <li><Link to="#" className="hover:opacity-100 transition-opacity">Become a Tutor</Link></li>
-            <li><Link to="#" className="hover:opacity-100 transition-opacity">Resources</Link></li>
-            <li><Link to="#" className="hover:opacity-100 transition-opacity">Success Stories</Link></li>
+            <li><Link to="/signup?type=tutor" className="hover:opacity-100 transition-opacity">Become a Tutor</Link></li>
+            <li><Link to="/jobs" className="hover:opacity-100 transition-opacity">Tutoring Jobs</Link></li>
+            <li><Link to="/find-tutors" className="hover:opacity-100 transition-opacity">Browse Tutors</Link></li>
           </ul>
         </div>
         <div>
           <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider opacity-60">Company</h4>
           <ul className="space-y-2 text-sm opacity-80">
-            <li><Link to="#" className="hover:opacity-100 transition-opacity">About Us</Link></li>
-            <li><Link to="#" className="hover:opacity-100 transition-opacity">Privacy Policy</Link></li>
-            <li><Link to="#" className="hover:opacity-100 transition-opacity">Terms of Service</Link></li>
-            <li><Link to="#" className="hover:opacity-100 transition-opacity">Contact</Link></li>
+            <li><Link to="/" className="hover:opacity-100 transition-opacity">About Us</Link></li>
+            <li><Link to="/" className="hover:opacity-100 transition-opacity">Privacy Policy</Link></li>
+            <li><Link to="/" className="hover:opacity-100 transition-opacity">Terms of Service</Link></li>
+            <li><Link to="/" className="hover:opacity-100 transition-opacity">Contact</Link></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-background/10 mt-12 pt-8 text-center text-sm opacity-50">
-        © 2024 AcademyNook. All rights reserved.
+        © {new Date().getFullYear()} AcademyNook. All rights reserved.
       </div>
     </div>
   </footer>
