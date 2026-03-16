@@ -51,6 +51,7 @@ export default function JobDetail() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { isVerified, loading: verificationLoading } = useVerificationStatus();
 
   const [job, setJob] = useState<JobInfo | null>(null);
   const [applications, setApplications] = useState<ApplicationInfo[]>([]);
