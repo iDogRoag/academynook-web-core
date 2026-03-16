@@ -143,6 +143,7 @@ export default function AIChatbot() {
     try {
       await streamChat({
         messages: [...messages, userMsg],
+        currentPage: location.pathname,
         onDelta: upsert,
         onDone: () => setIsLoading(false),
       });
