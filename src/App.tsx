@@ -31,6 +31,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminDisputes from "./pages/admin/AdminDisputes";
 import AdminCompliance from "./pages/admin/AdminCompliance";
+import AdminVerifications from "./pages/admin/AdminVerifications";
 
 const queryClient = new QueryClient();
 
@@ -96,6 +97,9 @@ const App = () => (
             } />
             <Route path="/admin/compliance" element={
               <AdminRoute><AdminCompliance /></AdminRoute>
+            } />
+            <Route path="/admin/verifications" element={
+              <AdminRoute><AdminVerifications /></AdminRoute>
             } />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

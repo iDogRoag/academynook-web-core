@@ -74,6 +74,9 @@ const AdminDashboard = () => {
             <Link to="/admin/disputes" className="px-4 py-2 bg-destructive text-destructive-foreground rounded-lg text-sm font-medium hover:opacity-90 transition">
               Disputes
             </Link>
+            <Link to="/admin/verifications" className="px-4 py-2 bg-accent text-accent-foreground rounded-lg text-sm font-medium hover:opacity-90 transition">
+              Verifications
+            </Link>
             <Link to="/admin/compliance" className="px-4 py-2 bg-secondary text-secondary-foreground rounded-lg text-sm font-medium hover:opacity-90 transition">
               Compliance
             </Link>
