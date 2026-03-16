@@ -252,7 +252,7 @@ const FindTutors = () => {
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-semibold text-foreground">Price Range</h4>
           <span className="text-xs text-muted-foreground">
-            £{priceRange[0]} – £{priceRange[1]}
+            ${priceRange[0]} – ${priceRange[1]}
           </span>
         </div>
         <Slider
