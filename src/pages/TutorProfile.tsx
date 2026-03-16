@@ -228,7 +228,7 @@ export default function TutorProfilePage() {
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   {tutor.hourly_rate != null && (
                     <p className="text-2xl font-bold text-primary">
-                      £{tutor.hourly_rate}<span className="text-sm font-normal text-muted-foreground">/hr</span>
+                      ${tutor.hourly_rate}<span className="text-sm font-normal text-muted-foreground">/hr</span>
                     </p>
                   )}
                   <Button className="gap-2" onClick={() => navigate(`/calendar?tutor=${tutor.user_id}`)}>

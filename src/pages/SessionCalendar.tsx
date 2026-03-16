@@ -585,7 +585,7 @@ export default function SessionCalendar() {
               {submitting
                 ? 'Processing…'
                 : tutorInfo?.hourly_rate
-                  ? `Book & Pay £${tutorInfo.hourly_rate}`
+                  ? `Book & Pay $${tutorInfo.hourly_rate}`
                   : 'Request Session'}
             </Button>
           </div>

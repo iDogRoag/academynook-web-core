@@ -211,7 +211,7 @@ export default function BookingDialog({ tutorUserId, tutorName, subjects, hourly
             onClick={handleBook}
             disabled={!date || !startTime || !subject || submitting}
           >
-            {submitting ? 'Processing…' : hourlyRate ? `Book & Pay £${hourlyRate}` : 'Request Session'}
+            {submitting ? 'Processing…' : hourlyRate ? `Book & Pay $${hourlyRate}` : 'Request Session'}
           </Button>
         </div>
       </DialogContent>
