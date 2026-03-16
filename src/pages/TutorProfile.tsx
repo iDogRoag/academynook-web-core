@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Star, MapPin, BadgeCheck, Clock, GraduationCap, FileText,
-  ExternalLink, MessageCircle, ArrowLeft, CalendarDays,
+  ExternalLink, MessageCircle, ArrowLeft, CalendarDays, Phone, Home,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
