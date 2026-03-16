@@ -36,6 +36,7 @@ export default function Bookings() {
   const { user, profile } = useAuth();
   const { toast } = useToast();
   const [bookings, setBookings] = useState<Booking[]>([]);
+  const [reviews, setReviews] = useState<Record<string, { id: string; rating: number; comment: string | null }>>({});
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState<string | null>(null);
 
