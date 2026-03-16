@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Star, MapPin, BadgeCheck, Clock, GraduationCap, FileText,
-  ExternalLink, MessageCircle, ArrowLeft, CalendarDays,
+  ExternalLink, MessageCircle, ArrowLeft, CalendarDays, Phone, Home,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -20,7 +20,12 @@ interface TutorProfile {
   full_name: string;
   avatar_url: string | null;
   bio: string | null;
+  phone: string | null;
   address: string | null;
+  street: string | null;
+  city: string | null;
+  state: string | null;
+  zip_code: string | null;
   subjects: string[] | null;
   hourly_rate: number | null;
   experience_years: number | null;
@@ -198,10 +203,10 @@ export default function TutorProfilePage() {
                       <span>({reviews.length} review{reviews.length !== 1 ? 's' : ''})</span>
                     </span>
                   )}
-                  {tutor.address && (
+                  {(tutor.city || tutor.state || tutor.address) && (
                     <span className="flex items-center gap-1.5">
                       <MapPin className="h-4 w-4" />
-                      {tutor.address}
+                      {[tutor.city, tutor.state].filter(Boolean).join(', ') || tutor.address}
                     </span>
                   )}
                   {tutor.experience_years != null && (
@@ -257,6 +262,33 @@ export default function TutorProfilePage() {
             <div className="bg-card border rounded-2xl p-6 space-y-3">
               <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">About</h2>
               <p className="text-foreground leading-relaxed whitespace-pre-line">{tutor.bio}</p>
+            </div>
+          )}
+
+          {/* Contact & Location Details */}
+          {(tutor.street || tutor.city || tutor.state || tutor.zip_code || tutor.phone) && (
+            <div className="bg-card border rounded-2xl p-6 space-y-4">
+              <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">Contact & Location</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {(tutor.street || tutor.city || tutor.state || tutor.zip_code) && (
+                  <div className="flex items-start gap-3">
+                    <Home className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" />
+                    <div className="text-sm">
+                      {tutor.street && <p>{tutor.street}</p>}
+                      <p>
+                        {[tutor.city, tutor.state].filter(Boolean).join(', ')}
+                        {tutor.zip_code && ` ${tutor.zip_code}`}
+                      </p>
+                    </div>
+                  </div>
+                )}
+                {tutor.phone && (
+                  <div className="flex items-center gap-3">
+                    <Phone className="h-4 w-4 shrink-0 text-muted-foreground" />
+                    <span className="text-sm">{tutor.phone}</span>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
