@@ -70,6 +70,24 @@ export default function Bookings() {
           other_name: nameMap.get((b as any)[otherCol]) ?? 'Unknown',
         }))
       );
+
+      // Fetch existing reviews by this parent for tutors in completed bookings
+      if (!isTutor) {
+        const completedTutorIds = [...new Set(data.filter(b => b.status === 'completed').map(b => b.tutor_id))];
+        if (completedTutorIds.length > 0) {
+          const { data: existingReviews } = await supabase
+            .from('reviews')
+            .select('id, rating, comment, tutor_id')
+            .eq('reviewer_id', user.id)
+            .in('tutor_id', completedTutorIds);
+
+          const reviewMap: Record<string, { id: string; rating: number; comment: string | null }> = {};
+          (existingReviews ?? []).forEach(r => {
+            reviewMap[r.tutor_id] = { id: r.id, rating: r.rating, comment: r.comment };
+          });
+          setReviews(reviewMap);
+        }
+      }
     } else {
       setBookings([]);
     }
