@@ -37,7 +37,7 @@ const TutorCard = ({ id, name, subject, location, rate, rating, reviews, image, 
           </div>
           <p className="text-sm text-muted-foreground">{subject}</p>
         </div>
-        <span className="text-lg font-bold text-primary">£{rate}<span className="text-xs font-normal text-muted-foreground">/hr</span></span>
+        <span className="text-lg font-bold text-primary">${rate}<span className="text-xs font-normal text-muted-foreground">/hr</span></span>
       </div>
       <div className="flex items-center gap-4 text-sm text-muted-foreground">
         <span className="flex items-center gap-1">
