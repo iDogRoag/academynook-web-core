@@ -1,10 +1,12 @@
-import { useNavigate } from "react-router-dom";
+"use client";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Users, Shield, Star } from "lucide-react";
 import heroImage from "@/assets/hero-illustration.jpg";
+import Image from "next/image";
 
 const HeroSection = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   return (
     <section className="relative overflow-hidden py-20 md:py-28">
@@ -22,10 +24,10 @@ const HeroSection = () => {
               Connect with verified tutors, form study groups with other parents, and give your child the personalized attention they deserve — all in person.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button size="lg" className="gap-2 text-base px-8" onClick={() => navigate('/signup')}>
+              <Button size="lg" className="gap-2 text-base px-8" onClick={() => router.push('/signup')}>
                 Get Started <ArrowRight className="h-4 w-4" />
               </Button>
-              <Button size="lg" variant="outline" className="text-base px-8" onClick={() => navigate('/find-tutors')}>
+              <Button size="lg" variant="outline" className="text-base px-8" onClick={() => router.push('/find-tutors')}>
                 Browse Tutors
               </Button>
             </div>
@@ -42,11 +44,11 @@ const HeroSection = () => {
           </div>
           <div className="relative">
             <div className="rounded-2xl overflow-hidden shadow-2xl shadow-primary/10">
-              <img
+              <Image
                 src={heroImage}
                 alt="Children studying together with a tutor"
                 className="w-full h-auto object-cover"
-                loading="eager"
+                priority
               />
             </div>
             <div className="absolute -bottom-4 -left-4 bg-card rounded-xl p-4 shadow-lg border">

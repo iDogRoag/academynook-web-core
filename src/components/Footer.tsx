@@ -1,5 +1,5 @@
 import { BookOpen } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 const Footer = () => (
   <footer className="bg-foreground text-background py-16">
@@ -17,27 +17,27 @@ const Footer = () => (
         <div>
           <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider opacity-60">For Parents</h4>
           <ul className="space-y-2 text-sm opacity-80">
-            <li><Link to="/find-tutors" className="hover:opacity-100 transition-opacity">Find Tutors</Link></li>
-            <li><Link to="/groups/new" className="hover:opacity-100 transition-opacity">Create a Group</Link></li>
-            <li><Link to="/#how-it-works" className="hover:opacity-100 transition-opacity">How It Works</Link></li>
-            <li><Link to="/signup" className="hover:opacity-100 transition-opacity">Pricing</Link></li>
+            <li><Link href="/find-tutors" className="hover:opacity-100 transition-opacity">Find Tutors</Link></li>
+            <li><Link href="/groups/new" className="hover:opacity-100 transition-opacity">Create a Group</Link></li>
+            <li><Link href="/#how-it-works" className="hover:opacity-100 transition-opacity">How It Works</Link></li>
+            <li><Link href="/signup" className="hover:opacity-100 transition-opacity">Pricing</Link></li>
           </ul>
         </div>
         <div>
           <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider opacity-60">For Tutors</h4>
           <ul className="space-y-2 text-sm opacity-80">
-            <li><Link to="/signup?type=tutor" className="hover:opacity-100 transition-opacity">Become a Tutor</Link></li>
-            <li><Link to="/jobs" className="hover:opacity-100 transition-opacity">Tutoring Jobs</Link></li>
-            <li><Link to="/find-tutors" className="hover:opacity-100 transition-opacity">Browse Tutors</Link></li>
+            <li><Link href="/signup?type=tutor" className="hover:opacity-100 transition-opacity">Become a Tutor</Link></li>
+            <li><Link href="/jobs" className="hover:opacity-100 transition-opacity">Tutoring Jobs</Link></li>
+            <li><Link href="/find-tutors" className="hover:opacity-100 transition-opacity">Browse Tutors</Link></li>
           </ul>
         </div>
         <div>
           <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider opacity-60">Company</h4>
           <ul className="space-y-2 text-sm opacity-80">
-            <li><Link to="/" className="hover:opacity-100 transition-opacity">About Us</Link></li>
-            <li><Link to="/" className="hover:opacity-100 transition-opacity">Privacy Policy</Link></li>
-            <li><Link to="/" className="hover:opacity-100 transition-opacity">Terms of Service</Link></li>
-            <li><Link to="/" className="hover:opacity-100 transition-opacity">Contact</Link></li>
+            <li><Link href="/" className="hover:opacity-100 transition-opacity">About Us</Link></li>
+            <li><Link href="/" className="hover:opacity-100 transition-opacity">Privacy Policy</Link></li>
+            <li><Link href="/" className="hover:opacity-100 transition-opacity">Terms of Service</Link></li>
+            <li><Link href="/" className="hover:opacity-100 transition-opacity">Contact</Link></li>
           </ul>
         </div>
       </div>
